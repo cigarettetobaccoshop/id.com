@@ -13,7 +13,41 @@ export default function HomepageExperience(){
  const [products,setProducts]=useState([]),[count,setCount]=useState(0),[loading,setLoading]=useState(true),[dataError,setDataError]=useState(false)
  const [whyTyped,setWhyTyped]=useState(''),[activeBenefit,setActiveBenefit]=useState(0),[activePoint,setActivePoint]=useState(0),[distributorVisible,setDistributorVisible]=useState(false),[catalogCountDisplay,setCatalogCountDisplay]=useState(0)
  useEffect(()=>{const target='Infrastruktur untuk bisnis jangka panjang.';const node=document.getElementById('r2-hp-final-pillars-title');if(!node)return;const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||!('IntersectionObserver'in window)){setWhyTyped(target);return}let timer;const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();let i=0;timer=window.setInterval(()=>{i+=1;setWhyTyped(target.slice(0,i));if(i>=target.length)window.clearInterval(timer)},42)}},{threshold:.35});observer.observe(node);return()=>{observer.disconnect();if(timer)window.clearInterval(timer)}},[])
- useEffect(()=>{let active=true;fetch('/api/products?limit=8',{headers:{Accept:'application/json'},cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('catalog');return r.json()}).then(p=>{if(!active)return;setProducts(p.data||[]);setCount(Number(p.count)||Number(p.meta?.total)||0);setDataError(false)}).catch(()=>{if(active){setProducts([]);setCount(0);setDataError(true)}}).finally(()=>{if(active)setLoading(false)});return()=>{active=false}},[])
+ useEffect(()=>{
+  let active=true
+  let controller=null
+  const loadCatalog=async()=>{
+   for(let attempt=0;attempt<2;attempt+=1){
+    if(!active)return
+    controller=new AbortController()
+    const timeout=window.setTimeout(()=>controller?.abort(),7000)
+    try{
+     const response=await fetch('/api/products?limit=8',{headers:{Accept:'application/json'},cache:'no-store',signal:controller.signal})
+     if(!response.ok)throw new Error('catalog')
+     const payload=await response.json()
+     if(!Array.isArray(payload?.data))throw new Error('catalog-shape')
+     if(!active)return
+     setProducts(payload.data)
+     setCount(Number(payload.count)||Number(payload.meta?.total)||0)
+     setDataError(false)
+     return
+    }catch(error){
+     if(!active)return
+     if(attempt===1){
+      setProducts([])
+      setCount(0)
+      setDataError(true)
+     }else{
+      await new Promise(resolve=>window.setTimeout(resolve,350))
+     }
+    }finally{
+     window.clearTimeout(timeout)
+    }
+   }
+  }
+  loadCatalog().finally(()=>{if(active)setLoading(false)})
+  return()=>{active=false;controller?.abort()}
+ },[])
  useEffect(()=>{const elements=Array.from(document.querySelectorAll('[data-r2-reveal]'));if(!('IntersectionObserver'in window)){elements.forEach(el=>el.classList.add('is-visible'));return}const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('is-visible')}),{threshold:.08});elements.forEach(el=>observer.observe(el));return()=>observer.disconnect()},[products.length]);useEffect(()=>{const root=document.querySelector('.r2-hp-final-distributor');if(!root)return;root.classList.add('is-visible');setDistributorVisible(true)},[])
  useEffect(()=>{if(!distributorVisible||count<=0)return;let frame=0,start=0;const duration=900;const tick=now=>{if(!start)start=now;const p=Math.min(1,(now-start)/duration);const eased=1-Math.pow(1-p,3);setCatalogCountDisplay(Math.round(count*eased));if(p<1)frame=requestAnimationFrame(tick)};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame)},[distributorVisible,count])
  
