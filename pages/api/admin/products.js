@@ -11,8 +11,11 @@ function clean(value, max = 240) {
 }
 
 function getServiceClient() {
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY
+  const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY
   if (!key) return null
+  if (key.startsWith('sb_publishable_')) {
+    throw new Error('Admin catalog requires a server-only Supabase secret key.')
+  }
   return createClient(SUPABASE_URL, key, {
     auth: { persistSession: false, autoRefreshToken: false },
   })
@@ -68,7 +71,7 @@ export default async function handler(req, res) {
     const user = await requireAdmin(req)
     if (!user) return res.status(403).json({ error: 'Akses admin ditolak.' })
     const db = getServiceClient()
-    if (!db) return res.status(503).json({ error: 'Katalog admin belum aktif: konfigurasi server SUPABASE_SERVICE_ROLE_KEY belum tersedia.' })
+    if (!db) return res.status(503).json({ error: 'Katalog admin belum aktif: konfigurasi server SUPABASE_SECRET_KEY atau SUPABASE_SERVICE_ROLE_KEY belum tersedia.' })
 
     if (req.method === 'GET') {
       const [productsResult, todayResult] = await Promise.all([
@@ -115,6 +118,17 @@ export default async function handler(req, res) {
     const message = String(error?.message || '')
     if (message.includes('wajib') || message.includes('harus') || message.includes('valid') || message.includes('Tidak ada perubahan')) {
       return res.status(400).json({ error: message })
+    }
+    if (message.includes('server-only Supabase secret key')) {
+      return res.status(503).json({
+        error: 'Katalog admin memerlukan SUPABASE_SECRET_KEY atau SUPABASE_SERVICE_ROLE_KEY server-only, bukan publishable key.',
+      })
+    }
+    if (/invalid api key/i.test(message)) {
+      console.error('admin products API rejected Supabase server key')
+      return res.status(503).json({
+        error: 'Kunci Supabase admin ditolak. Periksa SUPABASE_SECRET_KEY atau SUPABASE_SERVICE_ROLE_KEY untuk project produksi.',
+      })
     }
     console.error('admin products API error:', error?.message || error)
     return res.status(500).json({ error: 'Permintaan katalog admin gagal diproses.' })
