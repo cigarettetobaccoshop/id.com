@@ -6,7 +6,7 @@ const WA_BUSINESS = '6285715905079'
 const SALES_CONTACTS = [
   { value: '6285715905079', label: 'Sales 1 · +62 857-1590-5079' },
   { value: '6283169386894', label: 'Sales 2 · +62 831-6938-6894' },
-  { value: '6288101014981', label: 'Sales 3 · +62 881-0101-4981' },
+  { value: '62881010104981', label: 'Sales 3 · +62 881-0101-04981' },
 ]
 const money = (v) => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(v)||0)
 const shipping = { JNE:25000,'J&T':22000,SiCepat:22000,Pickup:0 }
