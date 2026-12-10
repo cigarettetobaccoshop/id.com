@@ -18,6 +18,7 @@ const requiredFiles = [
   'pages/_app.js',
   'lib/supabaseClient.js',
   'lib/supabaseAdminBrowser.js',
+  'lib/admin/supabaseConfig.js',
   'middleware.ts',
   'styles/r2-global-entry.css',
   'styles/mobile-lock.css',
@@ -49,6 +50,7 @@ const adminOrders = fs.readFileSync(path.join(process.cwd(), 'pages/api/admin/or
 const adminBrowser = fs.readFileSync(path.join(process.cwd(), 'lib/supabaseAdminBrowser.js'), 'utf8')
 const adminAuthorization = fs.readFileSync(path.join(process.cwd(), 'lib/admin/authorization.js'), 'utf8')
 const middleware = fs.readFileSync(path.join(process.cwd(), 'middleware.ts'), 'utf8')
+const adminSupabaseConfig = fs.readFileSync(path.join(process.cwd(), 'lib/admin/supabaseConfig.js'), 'utf8')
 const homepage = fs.readFileSync(path.join(process.cwd(), 'components/HomepageExperience.js'), 'utf8')
 const app = fs.readFileSync(path.join(process.cwd(), 'pages/_app.js'), 'utf8')
 const globalEntry = fs.readFileSync(path.join(process.cwd(), 'styles/r2-global-entry.css'), 'utf8')
@@ -82,6 +84,10 @@ if (!adminOrders.includes('requireAdmin')) throw new Error('Admin order authoriz
 if (!adminBrowser.includes('createBrowserSupabaseClient')) throw new Error('Cookie-based admin browser client missing')
 if (!adminAuthorization.includes('verifyAdminToken')) throw new Error('Central admin authorization guard missing')
 if (!middleware.includes('supabase.auth.getUser()')) throw new Error('Admin middleware Auth validation missing')
+if (![adminBrowser, adminAuthorization, middleware].every((source) => source.includes('ADMIN_SUPABASE_URL') && source.includes('ADMIN_SUPABASE_PUBLISHABLE_KEY'))) {
+  throw new Error('Admin login, API verification, and middleware must share the production Supabase configuration')
+}
+if (!adminSupabaseConfig.includes('ADMIN_SUPABASE_PUBLISHABLE_KEY')) throw new Error('Pinned admin Supabase publishable key missing')
 if (!homepage.includes('Login Admin')) throw new Error('Admin login navigation missing from site drawer')
 if (!homepage.includes("fetch('/api/products?limit=1'")) throw new Error('Homepage catalog count should fetch only the required product row')
 if (!homepage.includes('<link rel="preload" as="image" href="/assets/logo/hero-bg.jpg"')) throw new Error('Homepage hero image preload missing')

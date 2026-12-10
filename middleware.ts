@@ -3,21 +3,15 @@ import { createMiddlewareClient } from '@supabase/auth-helpers-nextjs'
 import type { NextRequest } from 'next/server'
 
 import { ADMIN_UUID } from './lib/admin/constants'
-
-// Keep middleware on the exact same production Supabase project as the
-// browser client and server bearer-token verifier. This prevents an
-// environment mismatch from causing an authenticated dashboard request
-// to bounce back to /login.
-const PRODUCTION_SUPABASE_URL = 'https://nwrqdcrknipnfvhogjyg.supabase.co'
-const PRODUCTION_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_mqJp3tqSL1gCjz1xdcgWGQ_mtDFRTmg'
+import { ADMIN_SUPABASE_PUBLISHABLE_KEY, ADMIN_SUPABASE_URL } from './lib/admin/supabaseConfig'
 
 export async function middleware(req: NextRequest) {
   const res = NextResponse.next()
   const supabase = createMiddlewareClient(
     { req, res },
     {
-      supabaseUrl: PRODUCTION_SUPABASE_URL,
-      supabaseKey: PRODUCTION_SUPABASE_PUBLISHABLE_KEY,
+      supabaseUrl: ADMIN_SUPABASE_URL,
+      supabaseKey: ADMIN_SUPABASE_PUBLISHABLE_KEY,
     },
   )
   const path = req.nextUrl.pathname
