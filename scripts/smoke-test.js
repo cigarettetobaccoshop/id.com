@@ -47,6 +47,7 @@ const adminLogin = fs.readFileSync(path.join(process.cwd(), 'pages/login.js'), '
 const adminDashboard = fs.readFileSync(path.join(process.cwd(), 'pages/admin/dashboard.js'), 'utf8')
 const adminSession = fs.readFileSync(path.join(process.cwd(), 'pages/api/admin/session.js'), 'utf8')
 const adminOrders = fs.readFileSync(path.join(process.cwd(), 'pages/api/admin/orders.js'), 'utf8')
+const adminProductsApi = fs.readFileSync(path.join(process.cwd(), 'pages/api/admin/products.js'), 'utf8')
 const adminBrowser = fs.readFileSync(path.join(process.cwd(), 'lib/supabaseAdminBrowser.js'), 'utf8')
 const adminAuthorization = fs.readFileSync(path.join(process.cwd(), 'lib/admin/authorization.js'), 'utf8')
 const middleware = fs.readFileSync(path.join(process.cwd(), 'middleware.ts'), 'utf8')
@@ -84,6 +85,10 @@ if (!adminAuthorization.includes('ADMIN_UUID')) throw new Error('Central admin U
 if (!adminOrders.includes('admin_dashboard_snapshot')) throw new Error('Admin monitoring RPC integration missing')
 if (!adminOrders.includes('admin_update_order_status')) throw new Error('Admin status RPC integration missing')
 if (!adminOrders.includes('requireAdmin')) throw new Error('Admin order authorization guard missing')
+if (!adminProductsApi.includes('process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY')) {
+  throw new Error('Admin products API must use a server-only Supabase secret with legacy fallback')
+}
+if (!adminProductsApi.includes('invalid api key')) throw new Error('Admin products API key rejection is not handled safely')
 if (!adminBrowser.includes('createBrowserSupabaseClient')) throw new Error('Cookie-based admin browser client missing')
 if (!adminAuthorization.includes('verifyAdminToken')) throw new Error('Central admin authorization guard missing')
 if (!middleware.includes('supabase.auth.getUser()')) throw new Error('Admin middleware Auth validation missing')
