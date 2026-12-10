@@ -10,7 +10,7 @@ const benefits=[['live','Katalog live','Produk aktif ditampilkan dari sistem kat
 const faqs=[['Bagaimana cara melakukan pemesanan?','Pilih produk dari katalog, masukkan ke keranjang, lanjut checkout, lalu ikuti proses konfirmasi admin.'],['Apakah katalog menggunakan data stok live?','Ya. Katalog di beranda menampilkan produk aktif dan ketersediaan stok yang diperbarui langsung dari sistem kami.'],['Berapa minimal program gratis ongkir?','Program subsidi ongkir dimulai dari minimal 1 bal (20 slop), mengikuti ketentuan operasional yang berlaku.'],['Di mana lokasi gudang?','Gudang R2 NUSANTARA berada di Malang, Jawa Timur. Detail kunjungan dapat dikonfirmasi terlebih dahulu.']]
 function BenefitIcon({type}){if(type==='ship')return <Truck size={19}/>;if(type==='stock')return <PackageCheck size={19}/>;if(type==='safe')return <ShieldCheck size={19}/>;return <Database size={19} strokeWidth={1.8} aria-hidden="true"/>}
 export default function HomepageExperience(){
- const [products,setProducts]=useState([]),[count,setCount]=useState(0),[loading,setLoading]=useState(true),[dataError,setDataError]=useState(false)
+ const [count,setCount]=useState(0),[loading,setLoading]=useState(true),[dataError,setDataError]=useState(false)
  const [whyTyped,setWhyTyped]=useState(''),[activeBenefit,setActiveBenefit]=useState(0),[activePoint,setActivePoint]=useState(0),[distributorVisible,setDistributorVisible]=useState(false),[catalogCountDisplay,setCatalogCountDisplay]=useState(0)
  useEffect(()=>{const target='Infrastruktur untuk bisnis jangka panjang.';const node=document.getElementById('r2-hp-final-pillars-title');if(!node)return;const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||!('IntersectionObserver'in window)){setWhyTyped(target);return}let timer;const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();let i=0;timer=window.setInterval(()=>{i+=1;setWhyTyped(target.slice(0,i));if(i>=target.length)window.clearInterval(timer)},42)}},{threshold:.35});observer.observe(node);return()=>{observer.disconnect();if(timer)window.clearInterval(timer)}},[])
  useEffect(()=>{
@@ -22,19 +22,17 @@ export default function HomepageExperience(){
     controller=new AbortController()
     const timeout=window.setTimeout(()=>controller?.abort(),7000)
     try{
-     const response=await fetch('/api/products?limit=8',{headers:{Accept:'application/json'},cache:'no-store',signal:controller.signal})
+     const response=await fetch('/api/products?limit=1',{headers:{Accept:'application/json'},cache:'no-store',signal:controller.signal})
      if(!response.ok)throw new Error('catalog')
      const payload=await response.json()
      if(!Array.isArray(payload?.data))throw new Error('catalog-shape')
      if(!active)return
-     setProducts(payload.data)
      setCount(Number(payload.count)||Number(payload.meta?.total)||0)
      setDataError(false)
      return
     }catch(error){
      if(!active)return
      if(attempt===1){
-      setProducts([])
       setCount(0)
       setDataError(true)
      }else{
@@ -48,12 +46,13 @@ export default function HomepageExperience(){
   loadCatalog().finally(()=>{if(active)setLoading(false)})
   return()=>{active=false;controller?.abort()}
  },[])
- useEffect(()=>{const elements=Array.from(document.querySelectorAll('[data-r2-reveal]'));if(!('IntersectionObserver'in window)){elements.forEach(el=>el.classList.add('is-visible'));return}const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('is-visible')}),{threshold:.08});elements.forEach(el=>observer.observe(el));return()=>observer.disconnect()},[products.length]);useEffect(()=>{const root=document.querySelector('.r2-hp-final-distributor');if(!root)return;root.classList.add('is-visible');setDistributorVisible(true)},[])
+ useEffect(()=>{const elements=Array.from(document.querySelectorAll('[data-r2-reveal]'));if(!('IntersectionObserver'in window)){elements.forEach(el=>el.classList.add('is-visible'));return}const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('is-visible')}),{threshold:.08});elements.forEach(el=>observer.observe(el));return()=>observer.disconnect()},[]);useEffect(()=>{const root=document.querySelector('.r2-hp-final-distributor');if(!root)return;root.classList.add('is-visible');setDistributorVisible(true)},[])
  useEffect(()=>{if(!distributorVisible||count<=0)return;let frame=0,start=0;const duration=900;const tick=now=>{if(!start)start=now;const p=Math.min(1,(now-start)/duration);const eased=1-Math.pow(1-p,3);setCatalogCountDisplay(Math.round(count*eased));if(p<1)frame=requestAnimationFrame(tick)};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame)},[distributorVisible,count])
  
-  return <><Head><title>R2 NUSANTARA — Gudang Distributor R2 & Resmi</title><meta name="description" content="R2 NUSANTARA — gudang distributor Malang dengan katalog produk live, stok aktif, dan distribusi nasional."/><meta name="theme-color" content="#071a35"/><link rel="preconnect" href="https://images.unsplash.com"/></Head><div id="main-content" className={`r2-hp-final ${styles.home}`}>
+  return <><Head><title>R2 NUSANTARA — Gudang Distributor R2 & Resmi</title><meta name="description" content="R2 NUSANTARA — gudang distributor Malang dengan katalog produk live, stok aktif, dan distribusi nasional."/><meta name="theme-color" content="#071a35"/><link rel="preload" as="image" href="/assets/logo/hero-bg.jpg"/></Head><div id="main-content" className={`r2-hp-final ${styles.home}`}>
  <section className="r2-hp-final-hero"><div className="r2-hp-final-hero-bg"/><div className="r2-hp-final-hero-inner"><div className="r2-hp-final-copy" data-r2-reveal><div className="r2-hp-final-emblem" aria-hidden="true"><img src="/assets/logo/logo.png" alt="" width="62" height="62"/></div><span className="r2-hp-final-eyebrow"><i/> OFFICIAL DISTRIBUTOR · VERIFIED SYSTEM</span><h1 className="r2-hero-brand-copy" aria-label="R2 NUSANTARA — Premium Distribution System"><span className="r2-hp-final-title-main">R2 NUSANTARA</span><span className="r2-hp-final-title-sub"><em>PREMIUM DISTRIBUTION SYSTEM</em></span></h1><p className="r2-hero-description">Katalog live, data produk aktif, dan alur order terstruktur dari gudang Malang untuk kebutuhan distribusi jangka panjang.</p><div className="r2-hp-final-actions"><Link href="/products" className="primary">BUKA KATALOG <ArrowRight size={16}/></Link><Link href="#distributor" className="secondary">LIHAT SISTEM</Link></div><div className="r2-hp-final-proof"><span><Activity size={14} strokeWidth={1.8}/> DATA LIVE</span><span><Layers3 size={14} strokeWidth={1.8}/> TERSTRUKTUR</span><span><Truck size={14} strokeWidth={1.8}/> NASIONAL</span></div></div><aside className="r2-hp-final-live" data-r2-reveal><div><span><i/> LIVE CATALOG</span><small>SYS / 01</small></div><strong>{loading?'…':dataError?<span style={{fontSize:'clamp(18px,3vw,26px)',lineHeight:1.2,letterSpacing:0}}>Katalog live</span>:count}<small>{loading?'MEMUAT KATALOG':dataError?'STATUS KATALOG':'PRODUK AKTIF'}</small></strong><div className="r2-hp-final-bars">{Array.from({length:22},(_,i)=><i key={i} style={{height:`${22+((i*17)%60)}%`}}/>)}</div><footer><span>CATALOG STATUS</span><b>{dataError?'CHECK':'OPERATIONAL'}</b></footer>
 <p className="r2-hp-final-live-summary">Lihat produk aktif dari katalog R2 dan Resmi.</p><Link href="/products" className="r2-hp-final-live-link">BUKA KATALOG <ArrowRight size={13}/></Link></aside>
+</div></section>
 <section className="r2-hp-final-pillars" id="keunggulan" aria-labelledby="r2-hp-final-pillars-title">
   <div className="r2-hp-final-pillars-head"><div><span>WHY R2 NUSANTARA</span><h2 id="r2-hp-final-pillars-title" aria-label="Infrastruktur untuk bisnis jangka panjang."><span aria-hidden="true" style={{position:"absolute",width:"1px",height:"1px",padding:0,margin:"-1px",overflow:"hidden",clip:"rect(0, 0, 0, 0)",whiteSpace:"nowrap",border:0}}>Infrastruktur untuk bisnis jangka panjang.</span><span aria-hidden="true">{whyTyped}</span><span className="r2-why-type-cursor" aria-hidden="true">▍</span></h2></div><p>Ringkas di depan, terstruktur di belakang.</p></div>
   <div className="r2-hp-final-carousel" aria-label="Slider empat pilar layanan R2 NUSANTARA">
@@ -76,7 +75,7 @@ export default function HomepageExperience(){
       </div>
     </div>
   </div>
-</section></div></section>
+</section>
  
 
  <section className={`r2-hp-final-distributor ${distributorVisible?'is-interactive':''}`} id="distributor" data-r2-reveal aria-labelledby="r2-distributor-title">

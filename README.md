@@ -6,7 +6,7 @@ Website e-commerce katalog distributor R2 NUSANTARA. Aplikasi menggunakan Next.j
 
 - Production: https://r2nusantara-shop.vercel.app/
 - Repository: https://github.com/cigarettetobaccoshop/id.com
-- Framework: Next.js 14 + React 18
+- Framework: Next.js 16 + React 19
 - Runtime Node: 22.x
 - Database/backend: Supabase
 - Analytics: Vercel Analytics
