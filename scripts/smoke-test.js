@@ -52,6 +52,8 @@ const adminAuthorization = fs.readFileSync(path.join(process.cwd(), 'lib/admin/a
 const middleware = fs.readFileSync(path.join(process.cwd(), 'middleware.ts'), 'utf8')
 const adminSupabaseConfig = fs.readFileSync(path.join(process.cwd(), 'lib/admin/supabaseConfig.js'), 'utf8')
 const homepage = fs.readFileSync(path.join(process.cwd(), 'components/HomepageExperience.js'), 'utf8')
+const contact = fs.readFileSync(path.join(process.cwd(), 'pages/contact.js'), 'utf8')
+const sales3Number = '62881010104981'
 const app = fs.readFileSync(path.join(process.cwd(), 'pages/_app.js'), 'utf8')
 const globalEntry = fs.readFileSync(path.join(process.cwd(), 'styles/r2-global-entry.css'), 'utf8')
 const mobile = fs.readFileSync(path.join(process.cwd(), 'styles/mobile-lock.css'), 'utf8')
@@ -88,6 +90,12 @@ if (![adminBrowser, adminAuthorization, middleware].every((source) => source.inc
   throw new Error('Admin login, API verification, and middleware must share the production Supabase configuration')
 }
 if (!adminSupabaseConfig.includes('ADMIN_SUPABASE_PUBLISHABLE_KEY')) throw new Error('Pinned admin Supabase publishable key missing')
+if (!contact.includes(`https://wa.me/${sales3Number}`) || !contact.includes('+62 881-0101-04981')) {
+  throw new Error('Sales 3 contact number must match the updated WhatsApp number')
+}
+if (!checkout.includes(`value: '${sales3Number}'`) || !checkout.includes('+62 881-0101-04981')) {
+  throw new Error('Sales 3 checkout selection must match the updated WhatsApp number')
+}
 if (!homepage.includes('Login Admin')) throw new Error('Admin login navigation missing from site drawer')
 if (!homepage.includes("fetch('/api/products?limit=1'")) throw new Error('Homepage catalog count should fetch only the required product row')
 if (!homepage.includes('<link rel="preload" as="image" href="/assets/logo/hero-bg.jpg"')) throw new Error('Homepage hero image preload missing')
