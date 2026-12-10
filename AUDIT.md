@@ -6,7 +6,7 @@ Production: `https://r2nusantara-shop.vercel.app/`
 
 ## Stack detected
 
-- Next.js 14 + React 18
+- Next.js 16 + React 19
 - Plain/global CSS (not Tailwind)
 - Supabase client integration exists and is intentionally out of scope
 - Vercel Git integration / Next.js production deployment
