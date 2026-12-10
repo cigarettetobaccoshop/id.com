@@ -51,6 +51,7 @@ const adminBrowser = fs.readFileSync(path.join(process.cwd(), 'lib/supabaseAdmin
 const adminAuthorization = fs.readFileSync(path.join(process.cwd(), 'lib/admin/authorization.js'), 'utf8')
 const middleware = fs.readFileSync(path.join(process.cwd(), 'middleware.ts'), 'utf8')
 const adminSupabaseConfig = fs.readFileSync(path.join(process.cwd(), 'lib/admin/supabaseConfig.js'), 'utf8')
+const reservationMigration = fs.readFileSync(path.join(process.cwd(), 'supabase/migrations/20260908133500_fix_inventory_reservation_expiry_order_status.sql'), 'utf8')
 const homepage = fs.readFileSync(path.join(process.cwd(), 'components/HomepageExperience.js'), 'utf8')
 const contact = fs.readFileSync(path.join(process.cwd(), 'pages/contact.js'), 'utf8')
 const sales3Number = '62881010104981'
@@ -90,6 +91,9 @@ if (![adminBrowser, adminAuthorization, middleware].every((source) => source.inc
   throw new Error('Admin login, API verification, and middleware must share the production Supabase configuration')
 }
 if (!adminSupabaseConfig.includes('ADMIN_SUPABASE_PUBLISHABLE_KEY')) throw new Error('Pinned admin Supabase publishable key missing')
+if ((reservationMigration.match(/pg_catalog\.to_regclass\('public\.inventory_reservations'\)/g) || []).length < 2) {
+  throw new Error('Inventory reservation migration must safely handle a missing optional table')
+}
 if (!contact.includes(`https://wa.me/${sales3Number}`) || !contact.includes('+62 881-0101-04981')) {
   throw new Error('Sales 3 contact number must match the updated WhatsApp number')
 }

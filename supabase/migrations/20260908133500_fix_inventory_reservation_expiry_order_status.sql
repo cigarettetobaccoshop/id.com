@@ -13,6 +13,10 @@ declare
   r record;
   released integer := 0;
 begin
+  if pg_catalog.to_regclass('public.inventory_reservations') is null then
+    return 0;
+  end if;
+
   for r in
     select ir.id, ir.order_id, ir.sku, ir.qty
     from public.inventory_reservations ir
@@ -45,6 +49,10 @@ do $$
 declare
   r record;
 begin
+  if pg_catalog.to_regclass('public.inventory_reservations') is null then
+    return;
+  end if;
+
   for r in
     select ir.id, ir.order_id, ir.sku, ir.qty
     from public.inventory_reservations ir
