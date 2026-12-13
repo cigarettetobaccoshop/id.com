@@ -38,15 +38,15 @@ export default function App({ Component, pageProps }) {
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
   return <>
+    <Head><meta name="viewport" content="width=device-width, initial-scale=1" /></Head>
     {isHome&&<Head>
-      <meta name="viewport" content="width=device-width, initial-scale=1" />
-      <title>R2 NUSANTARA | Distributor Rokok Online & Grosir Malang</title>
+      <title>R2 NUSANTARA — Gudang Distributor R2 & Resmi</title>
       <meta name="description" content="R2 NUSANTARA adalah website distributor rokok online dan grosir dari gudang Malang, dengan katalog produk live, informasi harga, dan layanan pengiriman Indonesia." />
       <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
       <link rel="canonical" href="https://r2nusantara-shop.vercel.app/" />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="R2 NUSANTARA" />
-      <meta property="og:title" content="R2 NUSANTARA | Distributor Rokok Online & Grosir Malang" />
+      <meta property="og:title" content="R2 NUSANTARA — Gudang Distributor R2 & Resmi" />
       <meta property="og:description" content="Website distributor rokok online dan grosir dari gudang Malang dengan katalog produk live dan pengiriman Indonesia." />
       <meta property="og:url" content="https://r2nusantara-shop.vercel.app/" />
       <meta property="og:image" content="https://r2nusantara-shop.vercel.app/assets/logo/logo.png" />
