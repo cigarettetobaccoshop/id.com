@@ -6,6 +6,8 @@ const requiredFiles = [
   'pages/products.js',
   'pages/contact.js',
   'pages/checkout.js',
+  'lib/salesContacts.js',
+  'components/R2AiChatWidget.jsx',
   'pages/auth.js',
   'pages/auth/callback.js',
   'pages/login.js',
@@ -55,7 +57,8 @@ const adminSupabaseConfig = fs.readFileSync(path.join(process.cwd(), 'lib/admin/
 const reservationMigration = fs.readFileSync(path.join(process.cwd(), 'supabase/migrations/20260908133500_fix_inventory_reservation_expiry_order_status.sql'), 'utf8')
 const homepage = fs.readFileSync(path.join(process.cwd(), 'components/HomepageExperience.js'), 'utf8')
 const contact = fs.readFileSync(path.join(process.cwd(), 'pages/contact.js'), 'utf8')
-const sales3Number = '62881010104981'
+const salesConfig = fs.readFileSync(path.join(process.cwd(), 'lib/salesContacts.js'), 'utf8')
+const aiWidget = fs.readFileSync(path.join(process.cwd(), 'components/R2AiChatWidget.jsx'), 'utf8')
 const app = fs.readFileSync(path.join(process.cwd(), 'pages/_app.js'), 'utf8')
 const globalEntry = fs.readFileSync(path.join(process.cwd(), 'styles/r2-global-entry.css'), 'utf8')
 const mobile = fs.readFileSync(path.join(process.cwd(), 'styles/mobile-lock.css'), 'utf8')
@@ -99,11 +102,20 @@ if (!adminSupabaseConfig.includes('ADMIN_SUPABASE_PUBLISHABLE_KEY')) throw new E
 if ((reservationMigration.match(/pg_catalog\.to_regclass\('public\.inventory_reservations'\)/g) || []).length < 2) {
   throw new Error('Inventory reservation migration must safely handle a missing optional table')
 }
-if (!contact.includes(`https://wa.me/${sales3Number}`) || !contact.includes('+62 881-0101-04981')) {
-  throw new Error('Sales 3 contact number must match the updated WhatsApp number')
+if (!salesConfig.includes("SALES_WHATSAPP_NUMBER = '6285715905079'") || !salesConfig.includes("SALES_WHATSAPP_DISPLAY = '+62 857-1590-5079'")) {
+  throw new Error('Official Sales WhatsApp contact configuration is missing or incorrect')
 }
-if (!checkout.includes(`value: '${sales3Number}'`) || !checkout.includes('+62 881-0101-04981')) {
-  throw new Error('Sales 3 checkout selection must match the updated WhatsApp number')
+if (!checkout.includes("from '../lib/salesContacts'") || !checkout.includes('SALES_CONTACTS.map')) {
+  throw new Error('Checkout must use the centralized Sales contact configuration')
+}
+if (!contact.includes("from '../lib/salesContacts'") || !contact.includes('SALES_WHATSAPP_NUMBER')) {
+  throw new Error('Contact page must use the centralized Sales contact configuration')
+}
+if (salesConfig.includes('6283169386894') || salesConfig.includes('62881010104981')) {
+  throw new Error('Deprecated additional Sales contacts must not remain in the centralized configuration')
+}
+if (aiWidget.includes('r2-ai-robot-cigarette') || aiWidget.includes('r2-ai-robot-smoke')) {
+  throw new Error('AI assistant avatar must not contain smoking imagery')
 }
 if (!homepage.includes('Login Admin')) throw new Error('Admin login navigation missing from site drawer')
 if (!homepage.includes("fetch('/api/products?limit=1'")) throw new Error('Homepage catalog count should fetch only the required product row')
