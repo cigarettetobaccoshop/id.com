@@ -1,13 +1,9 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
+import { SALES_CONTACTS, SALES_WHATSAPP_NUMBER } from '../lib/salesContacts'
 
-const WA_BUSINESS = '6285715905079'
-const SALES_CONTACTS = [
-  { value: '6285715905079', label: 'Sales 1 · +62 857-1590-5079' },
-  { value: '6283169386894', label: 'Sales 2 · +62 831-6938-6894' },
-  { value: '62881010104981', label: 'Sales 3 · +62 881-0101-04981' },
-]
+const WA_BUSINESS = SALES_WHATSAPP_NUMBER
 const money = (v) => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(v)||0)
 const shipping = { JNE:25000,'J&T':22000,SiCepat:22000,Pickup:0 }
 const waLink = (text) => `https://wa.me/${WA_BUSINESS}?text=${encodeURIComponent(text)}`
