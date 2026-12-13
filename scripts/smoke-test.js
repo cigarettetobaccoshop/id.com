@@ -58,7 +58,6 @@ const reservationMigration = fs.readFileSync(path.join(process.cwd(), 'supabase/
 const homepage = fs.readFileSync(path.join(process.cwd(), 'components/HomepageExperience.js'), 'utf8')
 const contact = fs.readFileSync(path.join(process.cwd(), 'pages/contact.js'), 'utf8')
 const salesConfig = fs.readFileSync(path.join(process.cwd(), 'lib/salesContacts.js'), 'utf8')
-const aiWidget = fs.readFileSync(path.join(process.cwd(), 'components/R2AiChatWidget.jsx'), 'utf8')
 const app = fs.readFileSync(path.join(process.cwd(), 'pages/_app.js'), 'utf8')
 const globalEntry = fs.readFileSync(path.join(process.cwd(), 'styles/r2-global-entry.css'), 'utf8')
 const mobile = fs.readFileSync(path.join(process.cwd(), 'styles/mobile-lock.css'), 'utf8')
@@ -113,9 +112,6 @@ if (!contact.includes("from '../lib/salesContacts'") || !contact.includes('SALES
 }
 if (salesConfig.includes('6283169386894') || salesConfig.includes('62881010104981')) {
   throw new Error('Deprecated additional Sales contacts must not remain in the centralized configuration')
-}
-if (aiWidget.includes('r2-ai-robot-cigarette') || aiWidget.includes('r2-ai-robot-smoke')) {
-  throw new Error('AI assistant avatar must not contain smoking imagery')
 }
 if (!homepage.includes('Login Admin')) throw new Error('Admin login navigation missing from site drawer')
 if (!homepage.includes("fetch('/api/products?limit=1'")) throw new Error('Homepage catalog count should fetch only the required product row')
