@@ -122,6 +122,7 @@ if (!theme.includes('--r2-gold')) throw new Error('Canonical visual token system
 if (!productCard.includes('data-catalog=')) throw new Error('ProductCard must expose a stable catalog data attribute')
 if (!catalogCleanCss.includes('.r2-clean-grid>[data-catalog]{content-visibility:auto;')) throw new Error('Catalog deferral selector must target the stable ProductCard data attribute')
 if (!catalogCleanCss.includes('.r2-clean-grid.list>[data-catalog]{contain-intrinsic-size:auto 190px}')) throw new Error('Catalog list selector must target the stable ProductCard data attribute')
+if (!catalogCleanCss.includes('.r2-clean-grid>[data-catalog]{transition:none}')) throw new Error('Reduced-motion catalog selector must target the stable ProductCard data attribute')
 
 const directGlobalCssImports = [...app.matchAll(/import ['"]\.\.\/styles\/([^'"]+\.css)['"]/g)].map(m => m[1])
 if (directGlobalCssImports.length !== 1 || directGlobalCssImports[0] !== 'r2-global-entry.css') {
