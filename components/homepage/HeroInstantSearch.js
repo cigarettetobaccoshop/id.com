@@ -3,9 +3,6 @@ import { createPortal } from 'react-dom'
 import { ArrowRight, Search } from 'lucide-react'
 import { useRouter } from 'next/router'
 
-const text = (value) => String(value ?? '').trim()
-const keyOf = (product) => product?.['Variant SKU'] || product?.Handle || product?.Title || ''
-
 export default function HeroInstantSearch() {
   const router = useRouter()
   const [products, setProducts] = useState([])
@@ -79,11 +76,7 @@ export default function HeroInstantSearch() {
           <button type="submit" aria-label="Buka hasil pencarian"><ArrowRight size={17} /></button>
         </form>
 
-        {query.trim() && <div className="r2-hero-search-results" role="listbox" aria-label="Hasil pencarian instan">
-          {suggestions.length ? suggestions.map((product) => <button type="button" role="option" key={keyOf(product)} onClick={() => goToCatalog(product.Title || product.Handle)}>
-            <span><b>{product.Title || product.Handle}</b><small>{text(product.Vendor || product.Type || 'Produk')} · SKU {text(product['Variant SKU'] || '—')}</small></span><ArrowRight size={15} />
-          </button>) : <div className="r2-hero-search-empty">{loading ? 'Memuat katalog live...' : 'Produk belum ditemukan. Tekan Enter untuk membuka katalog.'}</div>}
-        </div>}
+        {query.trim() && <span className="r2-hero-search-sr-status" role="status" aria-live="polite">{loading ? 'Mencari di katalog...' : suggestions.length ? 'Hasil tersedia. Tekan Enter untuk membuka katalog.' : 'Belum ada hasil yang cocok. Tekan Enter untuk membuka katalog.'}</span>}
       </div>
       <style jsx global>{`
         .r2-hero-instant-search{position:relative;width:min(100%,700px);margin:24px 0 2px;z-index:30}
@@ -99,7 +92,7 @@ export default function HeroInstantSearch() {
         .r2-hero-search-results{position:absolute;left:0;right:0;top:calc(100% + 9px);overflow:hidden;padding:7px;border:1px solid rgba(145,196,250,.24);border-radius:16px;background:rgba(8,28,56,.97);box-shadow:0 24px 55px rgba(0,0,0,.34);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
         .r2-hero-search-results button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 12px;border:0;border-radius:11px;background:transparent;color:#fff;text-align:left;cursor:pointer;transition:background .18s ease,transform .18s ease}
         .r2-hero-search-results button:hover,.r2-hero-search-results button:focus-visible{background:rgba(255,255,255,.09);transform:translateX(2px);outline:0}
-        .r2-hero-search-results button>span{display:flex;min-width:0;flex-direction:column;gap:4px}.r2-hero-search-results b{overflow:hidden;color:#fff;font-size:11px;font-weight:850;text-overflow:ellipsis;white-space:nowrap}.r2-hero-search-results small{overflow:hidden;color:#9fb6d4;font-size:8px;font-weight:650;text-overflow:ellipsis;white-space:nowrap}.r2-hero-search-results button>svg{flex:0 0 auto;color:#8fc4ff}.r2-hero-search-empty{padding:14px 13px;color:#b8cbe2;font-size:9px;font-weight:700;line-height:1.5}
+        .r2-hero-search-results button>span{display:flex;min-width:0;flex-direction:column;gap:4px}.r2-hero-search-results b{overflow:hidden;color:#fff;font-size:11px;font-weight:850;text-overflow:ellipsis;white-space:nowrap}.r2-hero-search-results small{overflow:hidden;color:#9fb6d4;font-size:8px;font-weight:650;text-overflow:ellipsis;white-space:nowrap}.r2-hero-search-results button>svg{flex:0 0 auto;color:#8fc4ff}.r2-hero-search-empty{padding:14px 13px;color:#b8cbe2;font-size:9px;font-weight:700;line-height:1.5}.r2-hero-search-sr-status{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
         @media (max-width:767px){.r2-hero-instant-search{width:100%;margin:20px 0 1px}.r2-hero-search-shell{min-height:58px;padding:6px 6px 6px 12px;border-radius:16px}.r2-hero-search-icon{width:36px;height:36px;flex-basis:36px;border-radius:10px}.r2-hero-search-shell input{height:44px;padding:0 8px;font-size:11px}.r2-hero-search-shell input::placeholder{font-size:10px}.r2-hero-search-status{display:none}.r2-hero-search-shell>button{width:44px;height:44px;border-radius:11px}.r2-hero-search-results{top:calc(100% + 7px);border-radius:14px}.r2-hero-search-results button{padding:10px 9px}.r2-hero-search-results b{font-size:10px}.r2-hero-search-results small{font-size:7.5px}}
         @media (max-width:380px){.r2-hero-search-shell input::placeholder{font-size:9px}.r2-hero-search-icon{width:34px;height:34px;flex-basis:34px}.r2-hero-search-shell>button{width:42px;height:42px}}
         @media (prefers-reduced-motion:reduce){.r2-hero-search-shell,.r2-hero-search-shell>button,.r2-hero-search-results button{transition:none!important}}
