@@ -25,9 +25,7 @@ function RobotIcon({ open = false }) {
       <span className="r2-ai-robot-eye left" />
       <span className="r2-ai-robot-eye right" />
       <span className="r2-ai-robot-mouth" />
-      <span className="r2-ai-robot-cigarette"><i /></span>
-      <span className="r2-ai-robot-smoke smoke-1" />
-      <span className="r2-ai-robot-smoke smoke-2" />
+
     </span>
     <span className="r2-ai-robot-neck" />
     <span className="r2-ai-robot-chest"><b>R2</b><i /></span>
