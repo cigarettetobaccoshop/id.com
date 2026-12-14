@@ -94,7 +94,7 @@ async function fetchUpstream(provider, body, requestId) {
     : {
         'content-type': 'application/json',
         authorization: `Bearer ${provider.token}`,
-        'http-referer': process.env.NEXT_PUBLIC_SITE_URL || 'https://r2nusantara-shop.vercel.app',
+        'http-referer': process.env.NEXT_PUBLIC_SITE_URL || 'https://r2nusantara-shop.my.id',
         'x-title': 'R2 NUSANTARA AI Customer Service',
       }
   const response = await fetch(provider.endpoint, {
