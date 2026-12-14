@@ -7,8 +7,8 @@ R2 NUSANTARA menggunakan Supabase Auth untuk login OAuth Google dan GitHub. Clie
 ## Production callback
 
 Production application:
-- `https://r2nusantara-shop.vercel.app`
-- Callback: `https://r2nusantara-shop.vercel.app/auth/callback`
+- `https://r2nusantara-shop.my.id`
+- Callback: `https://r2nusantara-shop.my.id/auth/callback`
 
 Development callback:
 - `http://localhost:3000/auth/callback`
@@ -40,7 +40,7 @@ Di Supabase Dashboard, tambahkan callback production dan development pada konfig
 
 1. GitHub → Settings → Developer settings → OAuth Apps → New OAuth App.
 2. Application name: `R2 Nusantara`.
-3. Homepage URL: `https://r2nusantara-shop.vercel.app`.
+3. Homepage URL: `https://r2nusantara-shop.my.id`.
 4. Authorization callback URL: gunakan **Supabase Auth callback URL** yang ditampilkan di Supabase Dashboard untuk project R2 NUSANTARA.
 5. Simpan Client ID dan Client Secret.
 
@@ -58,8 +58,8 @@ Environment yang dibutuhkan aplikasi Production:
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://nwrqdcrknipnfvhogjyg.supabase.co
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key
-NEXT_PUBLIC_APP_URL=https://r2nusantara-shop.vercel.app
-NEXT_PUBLIC_OAUTH_REDIRECT_URL=https://r2nusantara-shop.vercel.app/auth/callback
+NEXT_PUBLIC_APP_URL=https://r2nusantara-shop.my.id
+NEXT_PUBLIC_OAUTH_REDIRECT_URL=https://r2nusantara-shop.my.id/auth/callback
 NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED=true
 NEXT_PUBLIC_GITHUB_OAUTH_ENABLED=true
 NODE_ENV=production
@@ -72,8 +72,8 @@ Jika project menggunakan nama environment lama `NEXT_PUBLIC_SUPABASE_ANON_KEY`, 
 ## 4. Supabase Auth URL Configuration
 
 Set:
-- Site URL: `https://r2nusantara-shop.vercel.app`
-- Redirect URL: `https://r2nusantara-shop.vercel.app/auth/callback`
+- Site URL: `https://r2nusantara-shop.my.id`
+- Redirect URL: `https://r2nusantara-shop.my.id/auth/callback`
 - Development: `http://localhost:3000/auth/callback`
 
 Gunakan exact URL yang sesuai dengan environment. Hindari wildcard redirect URL yang tidak diperlukan.
