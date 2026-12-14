@@ -1,6 +1,6 @@
 import { supabaseCatalogServer as supabase } from '../lib/supabaseCatalogServer'
 
-const SITE_URL = 'https://r2nusantara-shop.vercel.app'
+const SITE_URL = 'https://r2nusantara-shop.my.id'
 const esc = value => String(value || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
 
 export async function getServerSideProps({ res }) {
