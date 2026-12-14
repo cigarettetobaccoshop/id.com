@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { RouteIcon } from '../../components/RouteIconNav'
 import { supabaseCatalogServer } from '../../lib/supabaseCatalogServer'
 
-const SITE_URL = 'https://r2nusantara-shop.vercel.app'
+const SITE_URL = 'https://r2nusantara-shop.my.id'
 const money = value => Number.isFinite(Number(value)) ? new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Number(value)) : 'Harga belum tersedia'
 const stock = value => value == null || value === '' ? null : Math.max(0, Number(value) || 0)
 const isAvailable = product => product?.['Variant Inventory Qty'] == null
