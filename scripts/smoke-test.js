@@ -101,11 +101,17 @@ if (!adminSupabaseConfig.includes('ADMIN_SUPABASE_PUBLISHABLE_KEY')) throw new E
 if ((reservationMigration.match(/pg_catalog\.to_regclass\('public\.inventory_reservations'\)/g) || []).length < 2) {
   throw new Error('Inventory reservation migration must safely handle a missing optional table')
 }
-if (!contact.includes(`https://wa.me/${sales3Number}`) || !contact.includes('+62 881-0101-04981')) {
-  throw new Error('Sales 3 contact number must match the updated WhatsApp number')
+if (contact.includes('6283169386894') || contact.includes('62881010104981') || contact.includes('Sales 2') || contact.includes('Sales 3')) {
+  throw new Error('Hubungi Kami must not expose Sales 2 and Sales 3 contacts')
 }
-if (!checkout.includes(`value: '${sales3Number}'`) || !checkout.includes('+62 881-0101-04981')) {
-  throw new Error('Sales 3 checkout selection must match the updated WhatsApp number')
+if (!contact.includes('https://www.r2nusantara-shop.my.id/') || !contact.includes('www.r2nusantara-shop.my.id')) {
+  throw new Error('Hubungi Kami website preview must use the new official domain')
+}
+if (!checkout.includes("value: '6283169386894'") || !checkout.includes("value: '62881010104981'")) {
+  throw new Error('Existing checkout Sales 2/3 WhatsApp routing must remain intact')
+}
+if (!checkout.includes('+62 881-0101-04981')) {
+  throw new Error('Existing checkout Sales 3 selection must remain intact')
 }
 if (!homepage.includes('Login Admin')) throw new Error('Admin login navigation missing from site drawer')
 if (!homepage.includes("fetch('/api/products?limit=1'")) throw new Error('Homepage catalog count should fetch only the required product row')
