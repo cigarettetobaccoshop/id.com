@@ -12,16 +12,6 @@ const nextConfig = {
       },
     ],
   },
-  async redirects() {
-    return [
-      {
-        source: '/:path*',
-        has: [{ type: 'host', value: 'r2nusantara-shop.vercel.app' }],
-        destination: 'https://r2nusantara-shop.my.id/:path*',
-        permanent: true,
-      },
-    ]
-  },
   async headers() {
     return [
       {
