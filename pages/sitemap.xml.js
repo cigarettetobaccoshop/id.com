@@ -1,6 +1,6 @@
 import { supabaseCatalogServer as supabase } from '../lib/supabaseCatalogServer'
 
-const SITE_URL = 'https://r2nusantara-shop.my.id'
+const SITE_URL = 'https://r2nusantara-shop.vercel.app'
 const esc = value => String(value || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
 
 export async function getServerSideProps({ res }) {
@@ -16,7 +16,6 @@ export async function getServerSideProps({ res }) {
     { loc: SITE_URL + '/', lastmod: now },
     { loc: SITE_URL + '/products', lastmod: now },
     { loc: SITE_URL + '/contact', lastmod: now },
-    { loc: SITE_URL + '/lokasi', lastmod: now },
     ...products.filter(p => p.id).map(p => ({ loc: SITE_URL + '/products/' + encodeURIComponent(p.id), lastmod: p.updated_at || now })),
   ]
 
