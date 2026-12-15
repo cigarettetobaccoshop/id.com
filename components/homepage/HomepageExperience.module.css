@@ -1830,3 +1830,53 @@
     height: 38px;
   }
 }
+
+
+/* WHY panel is a child of .r2-hp-final-hero-inner, not a direct child
+   of #main-content. Match the distributor section's exact outer width. */
+.home :global(.r2-hp-final-hero-inner > .r2-hp-final-pillars) {
+  box-sizing: border-box;
+  width: min(1180px, calc(100vw - 40px));
+  max-width: 1180px;
+  min-width: 0;
+  margin: 34px auto 0;
+  justify-self: center;
+  align-self: stretch;
+}
+.home :global(.r2-hp-final-distributor) {
+  box-sizing: border-box;
+  width: min(1180px, calc(100vw - 40px));
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.home :global(.r2-hp-final-hero-inner) {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.home :global(.r2-hp-final-hero-inner > .r2-hp-final-pillars .r2-hp-final-carousel),
+.home :global(.r2-hp-final-hero-inner > .r2-hp-final-pillars .r2-hp-final-carousel-window),
+.home :global(.r2-hp-final-hero-inner > .r2-hp-final-pillars .r2-hp-final-carousel-controls) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+@media (max-width: 620px) {
+  .home :global(.r2-hp-final-hero-inner) {
+    width: 100%;
+    padding-left: 14px;
+    padding-right: 14px;
+    gap: 22px;
+  }
+  .home :global(.r2-hp-final-hero-inner > .r2-hp-final-pillars) {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  .home :global(.r2-hp-final-distributor) {
+    width: calc(100% - 28px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
