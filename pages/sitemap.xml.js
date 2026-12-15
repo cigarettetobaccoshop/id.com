@@ -16,6 +16,7 @@ export async function getServerSideProps({ res }) {
     { loc: SITE_URL + '/', lastmod: now },
     { loc: SITE_URL + '/products', lastmod: now },
     { loc: SITE_URL + '/contact', lastmod: now },
+    { loc: SITE_URL + '/lokasi', lastmod: now },
     ...products.filter(p => p.id).map(p => ({ loc: SITE_URL + '/products/' + encodeURIComponent(p.id), lastmod: p.updated_at || now })),
   ]
 
