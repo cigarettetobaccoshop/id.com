@@ -1,7 +1,7 @@
 import Head from 'next/head'
 import Link from 'next/link'
 
-const SITE_URL = 'https://r2nusantara-shop.my.id'
+const SITE_URL = 'https://r2nusantara-shop.vercel.app'
 const placeholder = '[PLACEHOLDER — menunggu teks resmi dari pemilik bisnis]'
 
 export default function KebijakanRetur() {

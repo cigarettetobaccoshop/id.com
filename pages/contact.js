@@ -29,13 +29,13 @@ export default function ContactPage() {
       <Head>
         <title>{`Kontak R2 NUSANTARA — Distributor Malang`}</title>
         <meta name="description" content="Hubungi R2 NUSANTARA, gudang distributor di Karangduren, Pakisaji, Kabupaten Malang. Layanan Senin–Sabtu pukul 08.00–17.00 WIB." />
-        <link rel="canonical" href="https://r2nusantara-shop.my.id/contact" />
+        <link rel="canonical" href="https://r2nusantara-shop.vercel.app/contact" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="R2 NUSANTARA" />
         <meta property="og:title" content="Kontak R2 NUSANTARA — Distributor Malang" />
         <meta property="og:description" content="Hubungi R2 NUSANTARA di Karangduren, Pakisaji, Kabupaten Malang. Layanan Senin–Sabtu 08.00–17.00 WIB." />
-        <meta property="og:url" content="https://r2nusantara-shop.my.id/contact" />
-        <meta property="og:image" content="https://r2nusantara-shop.my.id/assets/logo/logo.png" />
+        <meta property="og:url" content="https://r2nusantara-shop.vercel.app/contact" />
+        <meta property="og:image" content="https://r2nusantara-shop.vercel.app/assets/logo/logo.png" />
         <meta property="og:locale" content="id_ID" />
       </Head>
       <section className="r2-contact-card" aria-labelledby="contact-title">
@@ -48,7 +48,7 @@ export default function ContactPage() {
           <a href="https://wa.me/6283169386894" target="_blank" rel="noopener noreferrer" aria-label="Hubungi Sales 2 R2 NUSANTARA melalui WhatsApp">Sales 2 <strong>+62 831-6938-6894</strong></a>
           <a href="https://wa.me/62881010104981" target="_blank" rel="noopener noreferrer" aria-label="Hubungi Sales 3 R2 NUSANTARA melalui WhatsApp">Sales 3 <strong>+62 881-0101-04981</strong></a>
           <a href="mailto:cigaratetobacoshop@gmail.com" aria-label="Kirim email ke R2 NUSANTARA">Email <strong>cigaratetobacoshop@gmail.com</strong></a>
-          <a href="https://r2nusantara-shop.my.id/" aria-label="Buka website R2 NUSANTARA">Website <strong>r2nusantara-shop.my.id</strong></a>
+          <a href="https://r2nusantara-shop.vercel.app/" aria-label="Buka website R2 NUSANTARA">Website <strong>r2nusantara-shop.vercel.app</strong></a>
           <p><b>Jam operasional</b><span>Senin—Sabtu · 08.00—17.00 WIB</span></p>
           <p><b>Lokasi gudang</b><span>Karangduren, Pakisaji, Kabupaten Malang</span></p>
         </div>

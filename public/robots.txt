@@ -6,4 +6,4 @@ Disallow: /admin
 Disallow: /auth
 Disallow: /auth/callback
 
-Sitemap: https://r2nusantara-shop.my.id/sitemap.xml
+Sitemap: https://r2nusantara-shop.vercel.app/sitemap.xml
