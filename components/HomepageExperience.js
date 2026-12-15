@@ -54,7 +54,7 @@ export default function HomepageExperience(){
 <p className="r2-hp-final-live-summary">Lihat produk aktif dari katalog R2 dan Resmi.</p><Link href="/products" className="r2-hp-final-live-link">BUKA KATALOG <ArrowRight size={13}/></Link></aside>
 </div></section>
 <section className="r2-hp-final-pillars" id="keunggulan" aria-labelledby="r2-hp-final-pillars-title">
-  <div className="r2-hp-final-pillars-head"><div><span>WHY R2 NUSANTARA</span><h2 id="r2-hp-final-pillars-title" aria-label="Infrastruktur untuk bisnis jangka panjang."><span aria-hidden="true" style={{position:"absolute",width:"1px",height:"1px",padding:0,margin:"-1px",overflow:"hidden",clip:"rect(0, 0, 0, 0)",whiteSpace:"nowrap",border:0}}>Infrastruktur untuk bisnis jangka panjang.</span><span aria-hidden="true">{whyTyped}</span><span className="r2-why-type-cursor" aria-hidden="true">▍</span></h2></div><p>Ringkas di depan, terstruktur di belakang.</p></div>
+  <div className="r2-hp-final-pillars-head"><div><span>WHY R2 NUSANTARA</span><h2 id="r2-hp-final-pillars-title" aria-label="Infrastruktur untuk bisnis jangka panjang."><span aria-hidden="true">{whyTyped}</span><span className="r2-why-type-cursor" aria-hidden="true">▍</span></h2></div><p>Ringkas di depan, terstruktur di belakang.</p></div>
   <div className="r2-hp-final-carousel" aria-label="Slider empat pilar layanan R2 NUSANTARA">
     <div className="r2-hp-final-carousel-top"><span>PILAR {String(activeBenefit+1).padStart(2,'0')} <i/> 04</span><span>{['LIVE CATALOG','INVENTORY','DISTRIBUSI','OPERASIONAL'][activeBenefit]}</span></div>
     <div className="r2-hp-final-carousel-window" aria-live="polite" aria-atomic="true">
