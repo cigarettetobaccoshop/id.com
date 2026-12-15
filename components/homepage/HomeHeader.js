@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { Menu, ShoppingBag, X, ArrowRight, LayoutGrid, MapPin, MessageCircle, Check } from 'lucide-react'
 
@@ -35,7 +36,7 @@ export default function HomeHeader() {
             <span className="r2-home-header__logo-shell" aria-hidden="true">
               <span className="r2-home-header__logo-ring" />
               <span className="r2-home-header__logo-core">
-                <img src="/assets/logo/logo.png" alt="Logo R2 NUSANTARA" width="44" height="44" />
+                <Image src="/assets/logo/logo.png" alt="Logo R2 NUSANTARA" width={44} height={44} sizes="44px" priority />
               </span>
             </span>
             <span className="r2-home-header__wordmark">

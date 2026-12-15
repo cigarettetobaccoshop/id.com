@@ -61,6 +61,8 @@ const globalEntry = fs.readFileSync(path.join(process.cwd(), 'styles/r2-global-e
 const mobile = fs.readFileSync(path.join(process.cwd(), 'styles/mobile-lock.css'), 'utf8')
 const theme = fs.readFileSync(path.join(process.cwd(), 'styles/r2-cross-page-theme-final.css'), 'utf8')
 const revealSafety = fs.readFileSync(path.join(process.cwd(), 'styles/r2-home-reveal-safety-v56.css'), 'utf8')
+const catalogCleanCss = fs.readFileSync(path.join(process.cwd(), 'styles/r2-catalog-clean-v37.css'), 'utf8')
+const productCard = fs.readFileSync(path.join(process.cwd(), 'components/catalog/ProductCard.jsx'), 'utf8')
 
 if (!products.includes(".from('products')")) throw new Error('Catalog must use public.products source of truth')
 if (!products.includes(".eq('is_active', true)")) throw new Error('Catalog active-status filter missing')
@@ -117,6 +119,10 @@ if (!revealSafety.includes('opacity: 1 !important') || !revealSafety.includes('v
 if (!revealSafety.includes('[data-home-reveal][data-reveal-ready]')) throw new Error('Legacy homepage reveal selector is not covered')
 if (!mobile.includes('@media (max-width:620px)')) throw new Error('Mobile breakpoint missing')
 if (!theme.includes('--r2-gold')) throw new Error('Canonical visual token system missing')
+if (!productCard.includes('data-catalog=')) throw new Error('ProductCard must expose a stable catalog data attribute')
+if (!catalogCleanCss.includes('.r2-clean-grid>[data-catalog]{content-visibility:auto;')) throw new Error('Catalog deferral selector must target the stable ProductCard data attribute')
+if (!catalogCleanCss.includes('.r2-clean-grid.list>[data-catalog]{contain-intrinsic-size:auto 190px}')) throw new Error('Catalog list selector must target the stable ProductCard data attribute')
+if (!catalogCleanCss.includes('.r2-clean-grid>[data-catalog]{transition:none}')) throw new Error('Reduced-motion catalog selector must target the stable ProductCard data attribute')
 
 const directGlobalCssImports = [...app.matchAll(/import ['"]\.\.\/styles\/([^'"]+\.css)['"]/g)].map(m => m[1])
 if (directGlobalCssImports.length !== 1 || directGlobalCssImports[0] !== 'r2-global-entry.css') {
