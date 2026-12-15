@@ -1631,3 +1631,159 @@
     transition: none !important;
   }
 }
+
+
+/* 2026-12-15 — WHY R2 heading and carousel alignment correction.
+   Scoped to this homepage section; presentation only. */
+.home :global(#keunggulan .r2-hp-final-pillars-head) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-inline: auto;
+  text-align: center;
+}
+.home :global(#keunggulan .r2-hp-final-pillars-head > div) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+}
+.home :global(#keunggulan .r2-hp-final-pillars-head > div > span) {
+  justify-content: center;
+  text-align: center;
+}
+.home :global(#keunggulan .r2-hp-final-pillars-head h2) {
+  width: 100%;
+  max-width: 720px;
+  margin: 10px auto 0;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.home :global(#keunggulan .r2-hp-final-pillars-head > p) {
+  width: 100%;
+  max-width: 42ch;
+  margin: 0 auto;
+  justify-self: center;
+  text-align: center;
+}
+.home :global(#keunggulan .r2-hp-final-carousel) {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.home :global(#keunggulan .r2-hp-final-carousel-top) {
+  min-height: 28px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.home :global(#keunggulan .r2-hp-final-carousel-window) {
+  width: 100%;
+  min-width: 0;
+}
+.home :global(#keunggulan .r2-hp-final-carousel-track) {
+  width: 100%;
+  align-items: stretch;
+}
+.home :global(#keunggulan .r2-hp-final-pillar) {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.home :global(#keunggulan .r2-hp-final-pillar-icon) {
+  justify-self: center;
+}
+.home :global(#keunggulan .r2-hp-final-pillar-copy) {
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+.home :global(#keunggulan .r2-hp-final-pillar-copy p) {
+  max-width: 58ch;
+  overflow-wrap: anywhere;
+}
+.home :global(#keunggulan .r2-hp-final-carousel-controls) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+.home :global(#keunggulan .r2-hp-final-carousel-dots) {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.home :global(#keunggulan .r2-hp-final-carousel-arrows) {
+  justify-self: end;
+}
+@media (max-width: 767px) {
+  .home :global(#keunggulan .r2-hp-final-pillars-head) {
+    gap: 9px;
+    margin-bottom: 20px;
+  }
+  .home :global(#keunggulan .r2-hp-final-pillars-head h2) {
+    max-width: 560px;
+    margin-top: 8px;
+    font-size: clamp(25px, 7.2vw, 34px);
+    line-height: 1.16;
+    letter-spacing: -.035em;
+  }
+  .home :global(#keunggulan .r2-hp-final-pillars-head > p) {
+    max-width: 34ch;
+    font-size: 11px;
+    line-height: 1.55;
+  }
+  .home :global(#keunggulan .r2-hp-final-pillar) {
+    grid-template-columns: 42px minmax(0, 1fr);
+    min-height: 190px;
+    padding: 18px 14px;
+    gap: 12px;
+    align-items: center;
+  }
+  .home :global(#keunggulan .r2-hp-final-pillar-icon) {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+  .home :global(#keunggulan .r2-hp-final-carousel-controls) {
+    gap: 8px;
+  }
+}
+@media (max-width: 390px) {
+  .home :global(#keunggulan .r2-hp-final-pillars-head h2) {
+    font-size: clamp(24px, 7vw, 29px);
+    line-height: 1.18;
+  }
+  .home :global(#keunggulan .r2-hp-final-pillar) {
+    grid-template-columns: 38px minmax(0, 1fr);
+    min-height: 190px;
+    padding: 16px 11px;
+    gap: 10px;
+  }
+  .home :global(#keunggulan .r2-hp-final-pillar-icon) {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+  .home :global(#keunggulan .r2-hp-final-carousel-top) {
+    font-size: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home :global(#keunggulan .r2-hp-final-carousel-track),
+  .home :global(#keunggulan .r2-hp-final-carousel *) {
+    transition: none !important;
+    animation: none !important;
+  }
+}
