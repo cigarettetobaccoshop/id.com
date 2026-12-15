@@ -55,7 +55,6 @@ const adminSupabaseConfig = fs.readFileSync(path.join(process.cwd(), 'lib/admin/
 const reservationMigration = fs.readFileSync(path.join(process.cwd(), 'supabase/migrations/20260908133500_fix_inventory_reservation_expiry_order_status.sql'), 'utf8')
 const homepage = fs.readFileSync(path.join(process.cwd(), 'components/HomepageExperience.js'), 'utf8')
 const contact = fs.readFileSync(path.join(process.cwd(), 'pages/contact.js'), 'utf8')
-const sales3Number = '62881010104981'
 const app = fs.readFileSync(path.join(process.cwd(), 'pages/_app.js'), 'utf8')
 const globalEntry = fs.readFileSync(path.join(process.cwd(), 'styles/r2-global-entry.css'), 'utf8')
 const mobile = fs.readFileSync(path.join(process.cwd(), 'styles/mobile-lock.css'), 'utf8')
