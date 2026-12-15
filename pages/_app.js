@@ -43,18 +43,18 @@ export default function App({ Component, pageProps }) {
       <title>R2 NUSANTARA | Distributor Rokok Online & Grosir Malang</title>
       <meta name="description" content="R2 NUSANTARA adalah website distributor rokok online dan grosir dari gudang Malang, dengan katalog produk live, informasi harga, dan layanan pengiriman Indonesia." />
       <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-      <link rel="canonical" href="https://r2nusantara-shop.vercel.app/" />
+      <link rel="canonical" href="https://r2nusantara-shop.my.id/" />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="R2 NUSANTARA" />
       <meta property="og:title" content="R2 NUSANTARA | Distributor Rokok Online & Grosir Malang" />
       <meta property="og:description" content="Website distributor rokok online dan grosir dari gudang Malang dengan katalog produk live dan pengiriman Indonesia." />
-      <meta property="og:url" content="https://r2nusantara-shop.vercel.app/" />
-      <meta property="og:image" content="https://r2nusantara-shop.vercel.app/assets/logo/logo.png" />
+      <meta property="og:url" content="https://r2nusantara-shop.my.id/" />
+      <meta property="og:image" content="https://r2nusantara-shop.my.id/assets/logo/logo.png" />
       <meta property="og:image:width" content="512" />
       <meta property="og:image:height" content="512" />
       <meta property="og:image:alt" content="Logo R2 NUSANTARA" />
       <meta name="twitter:card" content="summary_large_image" />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'Organization','name':'R2 NUSANTARA','url':'https://r2nusantara-shop.vercel.app/','logo':'https://r2nusantara-shop.vercel.app/assets/logo/logo.png','description':'Distributor rokok online dan grosir dari gudang Malang, Indonesia.','areaServed':'ID'})}} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'Organization','name':'R2 NUSANTARA','url':'https://r2nusantara-shop.my.id/','logo':'https://r2nusantara-shop.my.id/assets/logo/logo.png','description':'Distributor rokok online dan grosir dari gudang Malang, Indonesia.','areaServed':'ID'})}} />
     </Head>}
     {isHome&&<HomeHeader/>}{!isHome&&router.pathname!=='/katalog'&&<BrandAssetLoader/>}<Component {...pageProps}/>{mounted&&<>{!isAdminChrome&&<RouteIconNav/>}{!isAdminChrome&&<CheckoutPrompt/>}{!isAdminChrome&&<R2AiChatWidget/>}<GlobalInteractionGuard/><ActivityMonitoringRuntime/><Analytics/></>}</>
 }
