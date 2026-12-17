@@ -71,7 +71,7 @@ export default function HeroInstantSearch() {
       <div className="r2-hero-instant-search" data-r2-hero-search>
         <form className="r2-hero-search-shell" onSubmit={(event) => { event.preventDefault(); goToCatalog() }} role="search">
           <div className="r2-hero-search-icon" aria-hidden="true"><Search size={19} strokeWidth={2.25} /></div>
-          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cari produk, merek, kategori, atau SKU..." aria-label="Cari produk, merek, kategori, atau SKU" autoComplete="off" spellCheck="false" />
+          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cari produk, merek, atau SKU..." aria-label="Cari produk, merek, kategori, atau SKU" autoComplete="off" spellCheck="false" />
           <span className="r2-hero-search-status" aria-hidden="true">{loading ? 'SYNC' : products.length ? `${products.length}+` : 'CATALOG'}</span>
           <button type="submit" aria-label="Buka hasil pencarian"><ArrowRight size={17} /></button>
         </form>
