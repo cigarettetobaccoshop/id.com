@@ -106,11 +106,14 @@ if (contact.includes('6283169386894') || contact.includes('62881010104981') || c
 if (!contact.includes('https://www.r2nusantara-shop.my.id/') || !contact.includes('www.r2nusantara-shop.my.id')) {
   throw new Error('Hubungi Kami website preview must use the new official domain')
 }
-if (!checkout.includes("value: '6283169386894'") || !checkout.includes("value: '62881010104981'")) {
-  throw new Error('Existing checkout Sales 2/3 WhatsApp routing must remain intact')
+if (checkout.includes('6283169386894') || checkout.includes('62881010104981') || checkout.includes('Sales 2') || checkout.includes('Sales 3')) {
+  throw new Error('Checkout must expose only the approved Sales 1 contact')
 }
-if (!checkout.includes('+62 881-0101-04981')) {
-  throw new Error('Existing checkout Sales 3 selection must remain intact')
+if (!checkout.includes("const WA_BUSINESS = '6285715905079'") || !checkout.includes('Sales 1 · +62 857-1590-5079')) {
+  throw new Error('Checkout Sales 1 contact must use the approved WhatsApp Business number')
+}
+if (!checkout.includes('https://wa.me/') || !checkout.includes('sales-whatsapp-card') || !checkout.includes('aria-label="WhatsApp Business"')) {
+  throw new Error('Checkout must provide an accessible WhatsApp Business contact card')
 }
 if (!homepage.includes('Login Admin')) throw new Error('Admin login navigation missing from site drawer')
 if (!homepage.includes("fetch('/api/products?limit=1'")) throw new Error('Homepage catalog count should fetch only the required product row')
