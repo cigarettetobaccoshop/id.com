@@ -74,4 +74,4 @@
 @import url('./r2-home-reveal-safety-v56.css');
 
 /* 06 · Soft ice-blue neumorphic visual theme — final additive override */
-@import url('./r2-soft-neumorphic-theme.css');
+@import './r2-soft-neumorphic-theme.css';
