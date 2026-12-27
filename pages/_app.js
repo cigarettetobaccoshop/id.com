@@ -1,4 +1,6 @@
 import '../styles/r2-global-entry.css'
+// Explicit final visual layer import: ensure Next.js emits this CSS in the global app bundle.
+import '../styles/r2-soft-neumorphic-theme.css'
 import Head from 'next/head'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
