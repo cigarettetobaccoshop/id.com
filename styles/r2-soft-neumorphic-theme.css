@@ -306,3 +306,67 @@ body .r2-contact-info a strong{color:#174eaa!important}
 @media(prefers-reduced-motion:reduce){
   body .r2-hp-final *,body .r2-home-header *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* R2 visual QA correction — preserve original Hero photography and restore contrast. */
+body .r2-hp-final .r2-hp-final-hero-bg{
+  background:
+    linear-gradient(105deg,rgba(239,246,255,.58) 0%,rgba(235,244,255,.40) 48%,rgba(225,238,255,.24) 100%),
+    url('/assets/logo/hero-bg.jpg') center center / cover no-repeat!important;
+  opacity:1!important;
+}
+body .r2-hp-final .r2-hp-final-hero-bg:after{
+  background:linear-gradient(180deg,rgba(239,246,255,.08) 0%,rgba(231,241,255,.14) 72%,rgba(224,237,255,.26) 100%)!important;
+}
+body .r2-hp-final .r2-hp-final-copy h1,
+body .r2-hp-final .r2-hp-final-title-main{color:#102b59!important;text-shadow:0 1px 12px rgba(255,255,255,.28)!important}
+body .r2-hp-final .r2-hp-final-title-sub em{color:#b88d37!important}
+body .r2-hp-final .r2-hp-final-eyebrow{color:#174e9c!important;background:rgba(255,255,255,.72)!important;border:1px solid rgba(255,255,255,.84)!important}
+body .r2-hp-final .r2-hero-description,
+body .r2-hp-final .r2-hp-final-copy>p{color:#334b6c!important;text-shadow:0 1px 8px rgba(255,255,255,.55)!important}
+
+/* WHY panel intentionally remains deep navy; all heading and supporting copy must contrast. */
+body .r2-hp-final .r2-hp-final-pillars{
+  background:linear-gradient(135deg,rgba(10,35,67,.97),rgba(20,55,91,.96))!important;
+  border:1px solid rgba(164,199,240,.30)!important;
+  box-shadow:0 18px 38px rgba(12,35,70,.18),inset 0 1px 0 rgba(255,255,255,.10)!important;
+}
+body .r2-hp-final .r2-hp-final-pillars-head>div>span{color:#82baff!important}
+body .r2-hp-final .r2-hp-final-pillars-head h2,
+body .r2-hp-final .r2-hp-final-pillars-head h2 span:not(.r2-why-type-cursor){
+  color:#f5f9ff!important;
+  -webkit-text-fill-color:#f5f9ff!important;
+  opacity:1!important;
+  text-shadow:0 1px 12px rgba(0,0,0,.18)!important;
+}
+body .r2-hp-final .r2-hp-final-pillars-head h2 .r2-why-type-cursor{
+  color:#75b8ff!important;-webkit-text-fill-color:#75b8ff!important;
+}
+body .r2-hp-final .r2-hp-final-pillars-head>p{color:#c4d5e9!important}
+body .r2-hp-final .r2-hp-final-carousel-top,
+body .r2-hp-final .r2-hp-final-carousel-top span{color:#536985!important}
+body .r2-hp-final .r2-hp-final-pillar-index{color:#58769b!important}
+body .r2-hp-final .r2-hp-final-pillar-copy strong{color:#173765!important}
+body .r2-hp-final .r2-hp-final-pillar-copy p{color:#536985!important}
+body .r2-hp-final .r2-hp-final-pillar-copy small{color:#536985!important;background:rgba(255,255,255,.58)!important;border:1px solid #dce7f7!important}
+
+/* Mobile rhythm: remove inherited oversized empty live-card space and protect bottom navigation. */
+@media(max-width:767px){
+  body .r2-hp-final .r2-hp-final-hero-inner{padding:24px 0 26px!important;row-gap:18px!important}
+  body .r2-hp-final .r2-hp-final-live{min-height:0!important;padding:18px!important;margin-top:2px!important}
+  body .r2-hp-final .r2-hp-final-live>strong{margin:24px 0 16px!important}
+  body .r2-hp-final .r2-hp-final-bars{height:76px!important}
+  body .r2-hp-final .r2-hp-final-live footer{margin-top:13px!important;padding-top:12px!important}
+  body .r2-hp-final .r2-hp-final-pillars{margin-top:18px!important;padding:18px 16px!important}
+  body .r2-hp-final .r2-hp-final-pillars-head{align-items:flex-start!important;gap:8px!important;margin-bottom:14px!important}
+  body .r2-hp-final .r2-hp-final-pillars-head h2{font-size:clamp(21px,5.7vw,29px)!important;line-height:1.2!important;min-height:2.4em!important}
+  body .r2-hp-final .r2-hp-final-pillars-head>p{font-size:10px!important;line-height:1.45!important}
+  body .r2-hp-final .r2-hp-final-carousel{border-radius:22px!important}
+  body .r2-hp-final .r2-hp-final-carousel-top{gap:10px!important;font-size:9px!important}
+}
+@media(max-width:390px){
+  body .r2-hp-final .r2-hp-final-hero-inner{width:calc(100% - 28px)!important}
+  body .r2-hp-final .r2-hp-final-pillars{padding:16px 13px!important}
+  body .r2-hp-final .r2-hp-final-pillars-head h2{font-size:clamp(20px,5.8vw,24px)!important}
+  body .r2-hp-final .r2-hp-final-pillars-head>p{font-size:9px!important}
+}
