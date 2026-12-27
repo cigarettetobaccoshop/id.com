@@ -72,3 +72,6 @@
 @import url('./r2-home-recovery-v54.css');
 @import url('./r2-home-visual-audit-v55.css');
 @import url('./r2-home-reveal-safety-v56.css');
+
+/* 06 · Soft ice-blue neumorphic visual theme — final additive override */
+@import url('./r2-soft-neumorphic-theme.css');
