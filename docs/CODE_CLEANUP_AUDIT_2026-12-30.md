@@ -17,8 +17,8 @@ The current source confirms substantial CSS cascade layering and repeated select
 - Default branch: `main`.
 - Base commit audited: `d2828581213678ce39f4f07f022f650346b120bc`.
 - Existing branch `fix/audit-r2nusantara-p1-p8` is **124 commits behind main**, with no commits ahead. It was not reused.
-- The current recursive tree contains 269 entries and is not truncated.
-- `pages/_app.js` imports `styles/r2-global-entry.css`; that entrypoint imports 54 global CSS files in a deliberately ordered cascade.
+- The current recursive tree contains 228 tracked files and is not truncated. It contains 63 CSS files in total: 61 under `styles/` and 2 component CSS Modules.
+- `pages/_app.js` imports `styles/r2-global-entry.css`; that entrypoint contains 58 direct stylesheet imports. `styles/catalog-mobile-grid.css` adds 2 transitive imports, for 60 unique loaded stylesheets. Including the entrypoint itself, all 61 CSS files under `styles/` are accounted for by the import graph.
 - `package.json` already provides `lint`, `test`, `build`, `audit:css:rendered`, and `audit:css:duplicates`.
 - Existing route/dependency documentation in `docs/CSS_ACTIVE_LAYER_AUDIT_2026-09-19.md` and `docs/CSS_DEPENDENCY_MAP.md` already records that CSS files contain mixed legacy and active selectors.
 
@@ -28,7 +28,7 @@ The current source confirms substantial CSS cascade layering and repeated select
 
 **Location:** `styles/r2-global-entry.css` (imports grouped 01–06).
 
-- 54 CSS files are loaded through the global entrypoint on storefront routes.
+- 58 stylesheet imports are declared directly in `r2-global-entry.css`; 2 more are imported transitively by `catalog-mobile-grid.css`.
 - The import order is part of the visual cascade. Later files can intentionally override earlier declarations.
 - The entrypoint itself labels a group as historical shared rules retained pending declaration-level proof.
 - Existing audit documentation confirms that several versioned files mix old `.src-*` selectors with active `.r2-*` and catalog selectors.
@@ -40,21 +40,23 @@ The current source confirms substantial CSS cascade layering and repeated select
 
 ### 2. Rendered-selector audit limitations
 
-**Location:** `scripts/css-rendered-selector-inventory.js`.
+**Location:** `scripts/css-rendered-selector-inventory.js` and `scripts/css-declaration-audit.js`.
 
-- The script compares CSS selectors against class and ID tokens extracted from a finite set of rendered HTML snapshots.
+- `css-rendered-selector-inventory.js` compares CSS selectors against class and ID tokens extracted from a finite set of rendered HTML snapshots.
+- `css-declaration-audit.js` performs a static source-text token match against JS/JSX/TS/TSX/HTML files and classifies selectors as referenced or unknown.
 - Its own policy correctly states that a no-match result is not safe-to-delete.
 - Static snapshots cannot prove absence of classes added by React state, event handlers, portals, pseudo-elements, responsive conditions, or delayed components.
 - Its lightweight rule parser does not provide a complete CSS AST/cascade model for nested at-rules.
 
-**Assessment:** useful inventory signal, not deletion authorization.  
+**Assessment:** useful inventory signals, not deletion authorization. The declaration audit is conservative but text-based; string literals, dynamic class construction, CSS Modules, selector escaping, and runtime-only class names can create false positives or false negatives.  
 **Risk if used as the only deletion gate:** HIGH.
 
 ### 3. Duplicate declaration audit limitations
 
-**Location:** `scripts/css-duplicate-audit.js`.
+**Location:** `scripts/css-duplicate-audit.js` and `scripts/css-cascade-map.js`.
 
-- It groups exact selector + property + value + at-rule-context matches across CSS files.
+- `css-duplicate-audit.js` groups exact selector + property + value + at-rule-context matches across CSS files.
+- `css-cascade-map.js` additionally records source-order candidates with matching selector, at-rule context, specificity, and property/value.
 - Exact duplicates can still be intentional when import order, selector specificity, source order, route ownership, or browser support differs.
 - The lightweight parser is not a standards-complete CSS parser.
 
@@ -125,6 +127,27 @@ The current source confirms substantial CSS cascade layering and repeated select
 5. Regression review for `/`, `/products`, `/katalog`, `/checkout`, `/login`, and `/admin/dashboard`.
 6. Verify cart, checkout, login, admin session, catalog API, and chat remain operational.
 7. Review the Vercel Preview before merging. Do not deploy directly from this audit branch.
+
+## Second-pass verification — 2026-12-30
+
+### Corrected CSS dependency counts
+
+A fresh recursive tree and import-graph check on `main` confirms:
+
+- 228 tracked files in the repository tree (tree not truncated).
+- 63 CSS files total: 61 under `styles/`, plus 2 component CSS Modules.
+- 58 direct stylesheet imports in `styles/r2-global-entry.css`.
+- 2 transitive imports from `styles/catalog-mobile-grid.css`: `r2-catalog-mobile-cart-final.css` and `catalog-bento-grid.css`.
+- 60 unique stylesheets loaded through the entrypoint; the 61st `styles/` CSS file is the entrypoint itself.
+- No stylesheet under `styles/` is outside the global import graph. This is a dependency fact, **not** proof that each stylesheet is necessary or that every declaration is active.
+
+### Existing audit tooling found
+
+The repository already contains both `scripts/css-cascade-map.js` and `scripts/css-declaration-audit.js`. These should be used as the next local validation inputs rather than adding a parallel, duplicate audit implementation. Their parsers are custom lightweight text parsers, not standards-compliant CSS/JS ASTs; their outputs remain candidate evidence and must not authorize automated deletion.
+
+### Second-pass decision
+
+No standalone stylesheet is currently an orphan by import-graph evidence. The two nested catalog stylesheets are required transitive dependencies. The remaining potential cleanup target is declaration-level duplication inside loaded stylesheets, not removal of an unreferenced file. No CSS import or source declaration was changed in this pass.
 
 ## Final status
 
