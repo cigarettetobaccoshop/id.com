@@ -59,7 +59,7 @@ export default function HomepageExperience(){
     <div className="r2-live-total">
       <strong aria-live="polite">{loading?<span className="r2-home-count-skeleton" aria-hidden="true"/>:dataError?<span className="r2-live-error-label">—</span>:count.toLocaleString('id-ID')}</strong>
       <span className="r2-live-total-label">PRODUK AKTIF</span>
-      <span className="r2-live-source"><i aria-hidden="true"/> SUMBER DATA API</span>
+      <span className={`r2-live-source ${dataError ? "is-error" : loading ? "is-loading" : "is-online"}`}><i aria-hidden="true"/> SUMBER DATA API</span>
     </div>
     <div className="r2-live-orbit" aria-hidden="true"><span>LIVE</span><small>CATALOG</small></div>
   </div>
@@ -71,8 +71,8 @@ export default function HomepageExperience(){
   <div className="r2-live-status">
     <div className="r2-live-status-head"><span>CATALOG STATUS</span><b className={dataError?'is-error':loading?'is-loading':'is-online'}><i aria-hidden="true"/>{dataError?'PERLU DIPERIKSA':loading?'MEMUAT DATA':'TERHUBUNG'}</b></div>
     <div className="r2-live-status-table" role="table" aria-label="Status koneksi katalog">
-      <div className="r2-live-status-row" role="row"><span role="cell">DATA PRODUK</span><i aria-hidden="true"/><b role="cell">{loading?'MEMUAT':dataError?'TIDAK TERSEDIA':'TERBACA'}</b></div>
-      <div className="r2-live-status-row" role="row"><span role="cell">API KATALOG</span><i aria-hidden="true"/><b role="cell">{loading?'MENUNGGU':dataError?'PERIKSA':'TERHUBUNG'}</b></div>
+      <div className={`r2-live-status-row ${dataError ? "is-error" : loading ? "is-loading" : "is-online"}`} role="row"><span role="cell">DATA PRODUK</span><i aria-hidden="true"/><b role="cell">{loading?'MEMUAT':dataError?'TIDAK TERSEDIA':'TERBACA'}</b></div>
+      <div className={`r2-live-status-row ${dataError ? "is-error" : loading ? "is-loading" : "is-online"}`} role="row"><span role="cell">API KATALOG</span><i aria-hidden="true"/><b role="cell">{loading?'MENUNGGU':dataError?'PERIKSA':'TERHUBUNG'}</b></div>
     </div>
   </div>
   <p className="r2-hp-final-live-summary">Lihat produk aktif dari katalog R2 dan Resmi.</p>
