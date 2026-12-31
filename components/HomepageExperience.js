@@ -85,44 +85,59 @@ export default function HomepageExperience(){
     <div className="r2-hp-final-carousel-top"><span>PILAR {String(activeBenefit+1).padStart(2,'0')} <i/> 04</span><span>{['LIVE CATALOG','INVENTORY','DISTRIBUSI','OPERASIONAL'][activeBenefit]}</span></div>
     <div className="r2-hp-final-carousel-window" aria-live="polite" aria-atomic="true">
       <div className="r2-hp-final-carousel-track" style={{transform:`translateX(-${activeBenefit*100}%)`}}>
-        {benefits.map(([type,title,desc],i)=><article className="r2-hp-final-pillar" key={title} aria-label={`Pilar ${i+1} dari 4: ${title}`} aria-hidden={i!==activeBenefit}>
-          {i===0?(
-            <div className={styles.pillarTelemetry}>
+        {benefits.map(([type,title,desc],i)=>{
+          const slideIcon=[Database,Layers3,Truck,Workflow][i];
+          const SlideIcon=slideIcon;
+          return <article className="r2-hp-final-pillar" key={title} aria-label={`Pilar ${i+1} dari 4: ${title}`} aria-hidden={i!==activeBenefit}>
+            <div className={styles.pillarTelemetry} data-pillar={i+1}>
               <div className={styles.pillarTelemetryHead}>
-                <span>01 / R2 SYSTEM <small>CATALOG MONITOR</small></span>
-                <b className={dataError?styles.telemetryError:loading?styles.telemetryLoading:styles.telemetryOnline}><i aria-hidden="true"/>{dataError?'PERIKSA KONEKSI':loading?'MEMUAT DATA':'LIVE · TERHUBUNG'}</b>
+                <span>0{i+1} / R2 SYSTEM <small>{['CATALOG MONITOR','INVENTORY SYSTEM','DISTRIBUTION NETWORK','OPERATION FLOW'][i]}</small></span>
+                <b className={i===0?(dataError?styles.telemetryError:loading?styles.telemetryLoading:styles.telemetryOnline):styles.telemetryOnline}><i aria-hidden="true"/>{i===0?(dataError?'PERIKSA KONEKSI':loading?'MEMUAT DATA':'LIVE · TERHUBUNG'):'R2 · NUSANTARA'}</b>
               </div>
               <div className={styles.pillarTelemetryIntro}>
-                <div><strong>Katalog live</strong><p>{desc}</p></div>
-                <span className={styles.pillarTelemetryIcon}><Database size={25} strokeWidth={1.8}/></span>
+                <div><strong>{title}</strong><p>{desc}</p></div>
+                <span className={styles.pillarTelemetryIcon}><SlideIcon size={24} strokeWidth={1.8}/></span>
               </div>
-              <div className={styles.pillarTelemetryMetrics}>
-                <div className={styles.pillarTelemetryCount}>
-                  <strong aria-live="polite">{loading?<span className={styles.telemetrySkeleton} aria-hidden="true"/>:dataError?'—':count.toLocaleString('id-ID')}</strong>
-                  <span>Produk aktif</span>
-                  <small>{dataError?'Data belum dapat dibaca':loading?'Mengambil data katalog':'Bersumber dari API katalog'}</small>
+              {i===0?(
+                <div className={styles.pillarTelemetryMetrics}>
+                  <div className={styles.pillarTelemetryCount}>
+                    <strong aria-live="polite">{loading?<span className={styles.telemetrySkeleton} aria-hidden="true"/>:dataError?'—':count.toLocaleString('id-ID')}</strong>
+                    <span>Produk aktif</span>
+                    <small>{dataError?'Data belum dapat dibaca':loading?'Mengambil data katalog':'Bersumber dari API katalog'}</small>
+                  </div>
+                  <div className={styles.pillarTelemetryChart} aria-hidden="true">
+                    <span>CATALOG VISUAL</span>
+                    <div>{[28,46,35,58,42,68,50,76,57,84,64,72,48,90].map((height,index)=><i key={index} style={{height:`${height}%`}}/>)}</div>
+                    <small>VISUAL ELEMENT · NOT STOCK DATA</small>
+                  </div>
                 </div>
-                <div className={styles.pillarTelemetryChart} aria-hidden="true">
-                  <span>CATALOG VISUAL</span>
-                  <div>{[28,46,35,58,42,68,50,76,57,84,64,72,48,90].map((height,index)=><i key={index} style={{height:`${height}%`}}/>)}</div>
-                  <small>VISUAL ELEMENT · NOT STOCK DATA</small>
+              ):i===1?(
+                <div className={styles.pillarTelemetryFeatureGrid}>
+                  <div><span><Layers3 size={17}/></span><strong>R2</strong><small>Katalog produk R2</small></div>
+                  <div><span><PackageCheck size={17}/></span><strong>Resmi</strong><small>Katalog produk Resmi</small></div>
                 </div>
-              </div>
+              ):i===2?(
+                <div className={styles.pillarTelemetryFeatureGrid}>
+                  <div><span><Truck size={17}/></span><strong>Gudang Malang</strong><small>Titik operasional distribusi</small></div>
+                  <div><span><Activity size={17}/></span><strong>Nasional</strong><small>Jangkauan pengiriman antarkota</small></div>
+                </div>
+              ):(
+                <div className={styles.pillarTelemetrySteps}>
+                  <div><span>01</span><strong>Pesanan</strong></div><i aria-hidden="true"/>
+                  <div><span>02</span><strong>Verifikasi</strong></div><i aria-hidden="true"/>
+                  <div><span>03</span><strong>Konfirmasi</strong></div>
+                </div>
+              )}
               <div className={styles.pillarTelemetryStatus} role="status">
                 <i aria-hidden="true"/>
-                <span>{dataError?'Koneksi katalog perlu diperiksa':loading?'Katalog sedang dimuat':'Katalog berhasil dimuat'}</span>
+                <span>{i===0?(dataError?'Koneksi katalog perlu diperiksa':loading?'Katalog sedang dimuat':'Katalog berhasil dimuat'):i===1?'Katalog R2 & Resmi dalam satu sistem':i===2?'Distribusi dikelola dari gudang Malang':'Proses pemesanan terstruktur'}</span>
               </div>
-              <div className={styles.pillarTelemetryTags} aria-label="Informasi katalog">
-                <span><Activity size={13}/> LIVE CATALOG</span><span><Layers3 size={13}/> R2 &amp; RESMI</span><span><PackageCheck size={13}/> PRODUK AKTIF</span>
+              <div className={styles.pillarTelemetryTags} aria-label={`Informasi ${title}`}>
+                <span><BadgeCheck size={13}/> R2 NUSANTARA</span><span><ShieldCheck size={13}/> SISTEM TERSTRUKTUR</span>
               </div>
             </div>
-          ):(
-            <>
-              <span className="r2-hp-final-pillar-icon"><BenefitIcon type={type}/></span>
-              <div className="r2-hp-final-pillar-copy"><span className="r2-hp-final-pillar-index">0{i+1} / R2 SYSTEM</span><strong>{title}</strong><p>{desc}</p><small>{i===1?'MENGACU INVENTORY SISTEM':i===2?'GUDANG MALANG · NASIONAL':'ORDER → VERIFIKASI → KONFIRMASI'}</small></div>
-            </>
-          )}
-        </article>)}
+          </article>;
+        })}
       </div>
     </div>
     <div className="r2-hp-final-carousel-controls">
