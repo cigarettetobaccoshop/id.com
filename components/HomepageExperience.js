@@ -80,7 +80,7 @@ export default function HomepageExperience(){
 </aside>
 </div></section>
 <section className="r2-hp-final-pillars" id="keunggulan" aria-labelledby="r2-hp-final-pillars-title">
-  <div className="r2-hp-final-pillars-head"><div><span>WHY R2 NUSANTARA</span><h2 id="r2-hp-final-pillars-title" aria-label="Infrastruktur untuk bisnis jangka panjang."><span aria-hidden="true">{whyTyped}</span><span className="r2-why-type-cursor" aria-hidden="true">▍</span></h2></div><p>Ringkas di depan, terstruktur di belakang.</p></div>
+  <div className="r2-hp-final-pillars-head"><div><span>WHY R2 NUSANTARA</span><h2 id="r2-hp-final-pillars-title" aria-label="Infrastruktur untuk bisnis jangka panjang."><span className={styles.visuallyHidden}>Infrastruktur untuk bisnis jangka panjang.</span><span aria-hidden="true">{whyTyped}</span><span className="r2-why-type-cursor" aria-hidden="true">▍</span></h2></div><p>Ringkas di depan, terstruktur di belakang.</p></div>
   <div className="r2-hp-final-carousel" aria-label="Slider empat pilar layanan R2 NUSANTARA">
     <div className="r2-hp-final-carousel-top"><span>PILAR {String(activeBenefit+1).padStart(2,'0')} <i/> 04</span><span>{['LIVE CATALOG','INVENTORY','DISTRIBUSI','OPERASIONAL'][activeBenefit]}</span></div>
     <div className="r2-hp-final-carousel-window" aria-live="polite" aria-atomic="true">
@@ -121,15 +121,17 @@ export default function HomepageExperience(){
                 <span className={styles.pillarTelemetryIcon}><SlideIcon size={21} strokeWidth={1.8}/></span>
               </div>
               <div className={styles.pillarLandscapeTable} role="table" aria-label={`Ringkasan ${title}`}>
-                <div className={styles.pillarLandscapeCaption}>
+                <div className={styles.pillarLandscapeCaption} role="caption">
                   <span>RINGKASAN SISTEM</span><small>03 DATA POINTS</small>
                 </div>
-                <div className={styles.pillarLandscapeGrid} role="row">
-                  {metrics.map(([label,value],metricIndex)=><div className={styles.pillarLandscapeCell} role="cell" key={label}>
-                    <span>{label}</span>
-                    <strong>{value}</strong>
-                    <i aria-hidden="true">{String(metricIndex+1).padStart(2,'0')}</i>
-                  </div>)}
+                <div role="rowgroup">
+                  <div className={styles.pillarLandscapeGrid} role="row">
+                    {metrics.map(([label,value],metricIndex)=><div className={styles.pillarLandscapeCell} role="cell" key={label}>
+                      <span>{label}</span>
+                      <strong>{value}</strong>
+                      <i aria-hidden="true">{String(metricIndex+1).padStart(2,'0')}</i>
+                    </div>)}
+                  </div>
                 </div>
               </div>
               <div className={`${styles.pillarTelemetryStatus} ${i===0?(dataError?styles.telemetryStatusError:loading?styles.telemetryStatusLoading:styles.telemetryStatusSuccess):styles.telemetryStatusNeutral}`} role="status">
