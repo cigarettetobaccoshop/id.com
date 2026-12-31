@@ -11,8 +11,8 @@ const faqs=[['Bagaimana cara melakukan pemesanan?','Pilih produk dari katalog, m
 function BenefitIcon({type}){if(type==='ship')return <Truck size={19}/>;if(type==='stock')return <PackageCheck size={19}/>;if(type==='safe')return <ShieldCheck size={19}/>;return <Database size={19} strokeWidth={1.8} aria-hidden="true"/>}
 export default function HomepageExperience(){
  const [count,setCount]=useState(0),[loading,setLoading]=useState(true),[dataError,setDataError]=useState(false)
- const [whyTyped,setWhyTyped]=useState(''),[activeBenefit,setActiveBenefit]=useState(0),[activePoint,setActivePoint]=useState(0),[distributorVisible,setDistributorVisible]=useState(false)
- useEffect(()=>{const target='Infrastruktur untuk bisnis jangka panjang.';const node=document.getElementById('r2-hp-final-pillars-title');if(!node)return;const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||!('IntersectionObserver'in window)){setWhyTyped(target);return}let timer;const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();let i=0;timer=window.setInterval(()=>{i+=1;setWhyTyped(target.slice(0,i));if(i>=target.length)window.clearInterval(timer)},42)}},{threshold:.35});observer.observe(node);return()=>{observer.disconnect();if(timer)window.clearInterval(timer)}},[])
+ const [whyTyped,setWhyTyped]=useState('Infrastruktur untuk bisnis jangka panjang.'),[activeBenefit,setActiveBenefit]=useState(0),[activePoint,setActivePoint]=useState(0),[distributorVisible,setDistributorVisible]=useState(false)
+ useEffect(()=>{const target='Infrastruktur untuk bisnis jangka panjang.';const node=document.getElementById('r2-hp-final-pillars-title');if(!node)return;const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||!('IntersectionObserver'in window)){setWhyTyped(target);return}let timer;const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();setWhyTyped('');let i=0;timer=window.setInterval(()=>{i+=1;setWhyTyped(target.slice(0,i));if(i>=target.length)window.clearInterval(timer)},42)}},{threshold:.35});observer.observe(node);return()=>{observer.disconnect();if(timer)window.clearInterval(timer)}},[])
  useEffect(()=>{
   let active=true
   let controller=null
@@ -80,7 +80,7 @@ export default function HomepageExperience(){
 </aside>
 </div></section>
 <section className="r2-hp-final-pillars" id="keunggulan" aria-labelledby="r2-hp-final-pillars-title">
-  <div className="r2-hp-final-pillars-head"><div><span>WHY R2 NUSANTARA</span><h2 id="r2-hp-final-pillars-title" aria-label="Infrastruktur untuk bisnis jangka panjang."><span className={styles.visuallyHidden}>Infrastruktur untuk bisnis jangka panjang.</span><span aria-hidden="true">{whyTyped}</span><span className="r2-why-type-cursor" aria-hidden="true">▍</span></h2></div><p>Ringkas di depan, terstruktur di belakang.</p></div>
+  <div className="r2-hp-final-pillars-head"><div><span>WHY R2 NUSANTARA</span><h2 id="r2-hp-final-pillars-title" aria-label="Infrastruktur untuk bisnis jangka panjang."><span aria-hidden="true">{whyTyped}</span><span className="r2-why-type-cursor" aria-hidden="true">▍</span></h2></div><p>Ringkas di depan, terstruktur di belakang.</p></div>
   <div className="r2-hp-final-carousel" aria-label="Slider empat pilar layanan R2 NUSANTARA">
     <div className="r2-hp-final-carousel-top"><span>PILAR {String(activeBenefit+1).padStart(2,'0')} <i/> 04</span><span>{['LIVE CATALOG','INVENTORY','DISTRIBUSI','OPERASIONAL'][activeBenefit]}</span></div>
     <div className="r2-hp-final-carousel-window" aria-live="polite" aria-atomic="true">
