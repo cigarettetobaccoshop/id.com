@@ -2282,3 +2282,79 @@
 @media (prefers-reduced-motion: reduce) {
   .home .telemetryStatusLoading > i { animation: none; }
 }
+
+
+/* Compact mini-table presentation shared by all four WHY R2 slides. */
+.home .pillarTelemetry {
+  gap: 11px;
+  padding: clamp(13px, 2vw, 19px);
+  border-left-width: 3px;
+  border-radius: 15px;
+  background-size: 28px 28px, 28px 28px, auto;
+  box-shadow: 0 9px 23px rgba(17,48,85,.075), inset 0 1px 0 #fff;
+}
+.home .pillarTelemetryHead { gap: 8px; }
+.home .pillarTelemetryHead > span { font-size: 9px; gap: 7px; }
+.home .pillarTelemetryHead > span small { padding: 4px 7px; font-size: 7px; }
+.home .pillarTelemetryHead > b { font-size: 8px; }
+.home .pillarTelemetryIntro { align-items: center; gap: 10px; }
+.home .pillarTelemetryIntro strong { font-size: clamp(17px,2.1vw,22px); }
+.home .pillarTelemetryIntro p { margin-top: 4px; font-size: 10px; line-height: 1.45; }
+.home .pillarTelemetryIcon {
+  width: 39px; height: 39px; flex-basis: 39px;
+  border-radius: 12px; box-shadow: 0 0 0 3px rgba(51,128,210,.055);
+}
+.home .pillarMiniTable {
+  overflow: hidden;
+  width: 100%;
+  border: 1px solid #dce7f3;
+  border-radius: 10px;
+  background: rgba(255,255,255,.88);
+}
+.home .pillarMiniTableHead,
+.home .pillarMiniTableRow {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px 11px;
+}
+.home .pillarMiniTableHead {
+  color: #6b8199;
+  background: #f0f5fb;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: .09em;
+}
+.home .pillarMiniTableRow {
+  min-height: 34px;
+  border-top: 1px solid #edf2f8;
+  color: #60758d;
+  font-size: 10px;
+}
+.home .pillarMiniTableRow > span { min-width: 0; }
+.home .pillarMiniTableRow > strong {
+  min-width: 0;
+  color: #1c426a;
+  font-size: 10px;
+  font-weight: 800;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.home .pillarTelemetryStatus {
+  min-height: 29px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 9px;
+  line-height: 1.35;
+}
+@media (max-width: 390px) {
+  .home .pillarTelemetry { gap: 9px; padding: 12px 10px; }
+  .home .pillarTelemetryHead { align-items: flex-start; }
+  .home .pillarTelemetryHead > span { max-width: 60%; }
+  .home .pillarMiniTableHead,
+  .home .pillarMiniTableRow { padding: 7px 8px; }
+  .home .pillarMiniTableRow { min-height: 31px; font-size: 9px; }
+  .home .pillarMiniTableRow > strong { font-size: 9px; }
+}
