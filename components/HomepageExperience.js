@@ -50,8 +50,34 @@ export default function HomepageExperience(){
  useEffect(()=>{if(!distributorVisible||count<=0)return;let frame=0,start=0;const duration=900;const tick=now=>{if(!start)start=now;const p=Math.min(1,(now-start)/duration);const eased=1-Math.pow(1-p,3);setCatalogCountDisplay(Math.round(count*eased));if(p<1)frame=requestAnimationFrame(tick)};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame)},[distributorVisible,count])
  
   return <><Head><title>R2 NUSANTARA — Gudang Distributor R2 & Resmi</title><meta name="description" content="R2 NUSANTARA — gudang distributor Malang dengan katalog produk live, stok aktif, dan distribusi nasional."/><meta name="theme-color" content="#071a35"/><link rel="preload" as="image" href="/assets/logo/hero-bg.jpg"/></Head><div id="main-content" className={`r2-hp-final ${styles.home}`}>
- <section className="r2-hp-final-hero"><div className="r2-hp-final-hero-bg"/><div className="r2-hp-final-hero-inner"><div className="r2-hp-final-copy" data-r2-reveal><div className="r2-hp-final-emblem" aria-hidden="true"><img src="/assets/logo/logo.png" alt="" width="62" height="62"/></div><span className="r2-hp-final-eyebrow"><i/> OFFICIAL DISTRIBUTOR · VERIFIED SYSTEM</span><h1 className="r2-hero-brand-copy" aria-label="R2 NUSANTARA — Premium Distribution System"><span className="r2-hp-final-title-main">R2 NUSANTARA</span><span className="r2-hp-final-title-sub"><em>PREMIUM DISTRIBUTION SYSTEM</em></span></h1><p className="r2-hero-description">Katalog live, data produk aktif, dan alur order terstruktur dari gudang Malang untuk kebutuhan distribusi jangka panjang.</p><div className="r2-hp-final-actions"><Link href="/products" className="primary">BUKA KATALOG <ArrowRight size={16}/></Link><Link href="#distributor" className="secondary">LIHAT SISTEM</Link></div><div className="r2-hp-final-proof"><span><Activity size={14} strokeWidth={1.8}/> DATA LIVE</span><span><Layers3 size={14} strokeWidth={1.8}/> TERSTRUKTUR</span><span><Truck size={14} strokeWidth={1.8}/> NASIONAL</span></div></div><aside className="r2-hp-final-live" data-r2-reveal><div><span><i/> LIVE CATALOG</span><small>SYS / 01</small></div><strong>{loading?<span className="r2-home-count-skeleton" aria-hidden="true"/>:dataError?<span style={{fontSize:'clamp(18px,3vw,26px)',lineHeight:1.2,letterSpacing:0}}>Katalog live</span>:count}<small aria-live="polite">{loading?'MENYIAPKAN KATALOG':dataError?'STATUS KATALOG':'PRODUK AKTIF'}</small></strong><div className="r2-hp-final-bars">{Array.from({length:22},(_,i)=><i key={i} style={{height:`${22+((i*17)%60)}%`}}/>)}</div><footer><span>CATALOG STATUS</span><b>{dataError?'CHECK':'OPERATIONAL'}</b></footer>
-<p className="r2-hp-final-live-summary">Lihat produk aktif dari katalog R2 dan Resmi.</p><Link href="/products" className="r2-hp-final-live-link">BUKA KATALOG <ArrowRight size={13}/></Link></aside>
+ <section className="r2-hp-final-hero"><div className="r2-hp-final-hero-bg"/><div className="r2-hp-final-hero-inner"><div className="r2-hp-final-copy" data-r2-reveal><div className="r2-hp-final-emblem" aria-hidden="true"><img src="/assets/logo/logo.png" alt="" width="62" height="62"/></div><span className="r2-hp-final-eyebrow"><i/> OFFICIAL DISTRIBUTOR · VERIFIED SYSTEM</span><h1 className="r2-hero-brand-copy" aria-label="R2 NUSANTARA — Premium Distribution System"><span className="r2-hp-final-title-main">R2 NUSANTARA</span><span className="r2-hp-final-title-sub"><em>PREMIUM DISTRIBUTION SYSTEM</em></span></h1><p className="r2-hero-description">Katalog live, data produk aktif, dan alur order terstruktur dari gudang Malang untuk kebutuhan distribusi jangka panjang.</p><div className="r2-hp-final-actions"><Link href="/products" className="primary">BUKA KATALOG <ArrowRight size={16}/></Link><Link href="#distributor" className="secondary">LIHAT SISTEM</Link></div><div className="r2-hp-final-proof"><span><Activity size={14} strokeWidth={1.8}/> DATA LIVE</span><span><Layers3 size={14} strokeWidth={1.8}/> TERSTRUKTUR</span><span><Truck size={14} strokeWidth={1.8}/> NASIONAL</span></div></div><aside className="r2-hp-final-live" data-r2-reveal aria-label="Ringkasan live katalog">
+  <div className="r2-live-head">
+    <span><i aria-hidden="true"/> LIVE CATALOG <small>DATA KATALOG</small></span>
+    <small className="r2-live-system-code">SYS / 01</small>
+  </div>
+  <div className="r2-live-metrics">
+    <div className="r2-live-total">
+      <strong aria-live="polite">{loading?<span className="r2-home-count-skeleton" aria-hidden="true"/>:dataError?<span className="r2-live-error-label">—</span>:count.toLocaleString('id-ID')}</strong>
+      <span className="r2-live-total-label">PRODUK AKTIF</span>
+      <span className="r2-live-source"><i aria-hidden="true"/> SUMBER DATA API</span>
+    </div>
+    <div className="r2-live-orbit" aria-hidden="true"><span>LIVE</span><small>CATALOG</small></div>
+  </div>
+  <div className="r2-live-chart" aria-label="Grafik batang dekoratif, bukan data transaksi atau stok">
+    <div className="r2-live-section-label"><span>CATALOG ACTIVITY</span><small>VISUAL SIGNAL</small></div>
+    <div className="r2-hp-final-bars" aria-hidden="true">{Array.from({length:22},(_,i)=><i key={i} style={{height:`${22+((i*17)%60)}%`}}/>)}</div>
+    <div className="r2-live-chart-foot"><span>R2 NUSANTARA</span><span>VISUAL MONITOR</span></div>
+  </div>
+  <div className="r2-live-status">
+    <div className="r2-live-status-head"><span>CATALOG STATUS</span><b className={dataError?'is-error':loading?'is-loading':'is-online'}><i aria-hidden="true"/>{dataError?'PERLU DIPERIKSA':loading?'MEMUAT DATA':'TERHUBUNG'}</b></div>
+    <div className="r2-live-status-table" role="table" aria-label="Status koneksi katalog">
+      <div className="r2-live-status-row" role="row"><span role="cell">DATA PRODUK</span><i aria-hidden="true"/><b role="cell">{loading?'MEMUAT':dataError?'TIDAK TERSEDIA':'TERBACA'}</b></div>
+      <div className="r2-live-status-row" role="row"><span role="cell">API KATALOG</span><i aria-hidden="true"/><b role="cell">{loading?'MENUNGGU':dataError?'PERIKSA':'TERHUBUNG'}</b></div>
+    </div>
+  </div>
+  <p className="r2-hp-final-live-summary">Lihat produk aktif dari katalog R2 dan Resmi.</p>
+  <Link href="/products" className="r2-hp-final-live-link">BUKA KATALOG <ArrowRight size={15}/></Link>
+</aside>
 </div></section>
 <section className="r2-hp-final-pillars" id="keunggulan" aria-labelledby="r2-hp-final-pillars-title">
   <div className="r2-hp-final-pillars-head"><div><span>WHY R2 NUSANTARA</span><h2 id="r2-hp-final-pillars-title" aria-label="Infrastruktur untuk bisnis jangka panjang."><span aria-hidden="true">{whyTyped}</span><span className="r2-why-type-cursor" aria-hidden="true">▍</span></h2></div><p>Ringkas di depan, terstruktur di belakang.</p></div>
