@@ -86,8 +86,42 @@ export default function HomepageExperience(){
     <div className="r2-hp-final-carousel-window" aria-live="polite" aria-atomic="true">
       <div className="r2-hp-final-carousel-track" style={{transform:`translateX(-${activeBenefit*100}%)`}}>
         {benefits.map(([type,title,desc],i)=><article className="r2-hp-final-pillar" key={title} aria-label={`Pilar ${i+1} dari 4: ${title}`} aria-hidden={i!==activeBenefit}>
-          <span className="r2-hp-final-pillar-icon"><BenefitIcon type={type}/></span>
-          <div className="r2-hp-final-pillar-copy"><span className="r2-hp-final-pillar-index">0{i+1} / R2 SYSTEM</span><strong>{title}</strong><p>{desc}</p><small>{i===0?(loading?<span className="r2-home-status-skeleton" role="status" aria-label="Memuat data katalog"/>:dataError?'PERIKSA KONEKSI':'KATALOG BERHASIL DIMUAT'):i===1?'MENGACU INVENTORY SISTEM':i===2?'GUDANG MALANG · NASIONAL':'ORDER → VERIFIKASI → KONFIRMASI'}</small></div>
+          {i===0?(
+            <div className={styles.pillarTelemetry}>
+              <div className={styles.pillarTelemetryHead}>
+                <span>01 / R2 SYSTEM <small>CATALOG MONITOR</small></span>
+                <b className={dataError?styles.telemetryError:loading?styles.telemetryLoading:styles.telemetryOnline}><i aria-hidden="true"/>{dataError?'PERIKSA KONEKSI':loading?'MEMUAT DATA':'LIVE · TERHUBUNG'}</b>
+              </div>
+              <div className={styles.pillarTelemetryIntro}>
+                <div><strong>Katalog live</strong><p>{desc}</p></div>
+                <span className={styles.pillarTelemetryIcon}><Database size={25} strokeWidth={1.8}/></span>
+              </div>
+              <div className={styles.pillarTelemetryMetrics}>
+                <div className={styles.pillarTelemetryCount}>
+                  <strong aria-live="polite">{loading?<span className={styles.telemetrySkeleton} aria-hidden="true"/>:dataError?'—':count.toLocaleString('id-ID')}</strong>
+                  <span>Produk aktif</span>
+                  <small>{dataError?'Data belum dapat dibaca':loading?'Mengambil data katalog':'Bersumber dari API katalog'}</small>
+                </div>
+                <div className={styles.pillarTelemetryChart} aria-hidden="true">
+                  <span>CATALOG VISUAL</span>
+                  <div>{[28,46,35,58,42,68,50,76,57,84,64,72,48,90].map((height,index)=><i key={index} style={{height:`${height}%`}}/>)}</div>
+                  <small>VISUAL ELEMENT · NOT STOCK DATA</small>
+                </div>
+              </div>
+              <div className={styles.pillarTelemetryStatus} role="status">
+                <i aria-hidden="true"/>
+                <span>{dataError?'Koneksi katalog perlu diperiksa':loading?'Katalog sedang dimuat':'Katalog berhasil dimuat'}</span>
+              </div>
+              <div className={styles.pillarTelemetryTags} aria-label="Informasi katalog">
+                <span><Activity size={13}/> LIVE CATALOG</span><span><Layers3 size={13}/> R2 &amp; RESMI</span><span><PackageCheck size={13}/> PRODUK AKTIF</span>
+              </div>
+            </div>
+          ):(
+            <>
+              <span className="r2-hp-final-pillar-icon"><BenefitIcon type={type}/></span>
+              <div className="r2-hp-final-pillar-copy"><span className="r2-hp-final-pillar-index">0{i+1} / R2 SYSTEM</span><strong>{title}</strong><p>{desc}</p><small>{i===1?'MENGACU INVENTORY SISTEM':i===2?'GUDANG MALANG · NASIONAL':'ORDER → VERIFIKASI → KONFIRMASI'}</small></div>
+            </>
+          )}
         </article>)}
       </div>
     </div>
