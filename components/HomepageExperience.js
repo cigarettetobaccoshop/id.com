@@ -88,6 +88,28 @@ export default function HomepageExperience(){
         {benefits.map(([type,title,desc],i)=>{
           const slideIcon=[Database,Layers3,Truck,Workflow][i];
           const SlideIcon=slideIcon;
+          const rows=[
+            [
+              ['Produk aktif',loading?'Memuat…':dataError?'Tidak tersedia':count.toLocaleString('id-ID')],
+              ['Sumber data','API katalog'],
+              ['Status',dataError?'Perlu pemeriksaan':loading?'Sedang memuat':'Terhubung']
+            ],
+            [
+              ['Katalog','R2'],
+              ['Katalog','Resmi'],
+              ['Pengelolaan','Satu sistem']
+            ],
+            [
+              ['Basis distribusi','Gudang Malang'],
+              ['Jangkauan','Nasional'],
+              ['Layanan','Pengiriman antarkota']
+            ],
+            [
+              ['Tahap 01','Pesanan'],
+              ['Tahap 02','Verifikasi'],
+              ['Tahap 03','Konfirmasi']
+            ]
+          ][i];
           return <article className="r2-hp-final-pillar" key={title} aria-label={`Pilar ${i+1} dari 4: ${title}`} aria-hidden={i!==activeBenefit}>
             <div className={styles.pillarTelemetry} data-pillar={i+1}>
               <div className={styles.pillarTelemetryHead}>
@@ -96,44 +118,19 @@ export default function HomepageExperience(){
               </div>
               <div className={styles.pillarTelemetryIntro}>
                 <div><strong>{title}</strong><p>{desc}</p></div>
-                <span className={styles.pillarTelemetryIcon}><SlideIcon size={24} strokeWidth={1.8}/></span>
+                <span className={styles.pillarTelemetryIcon}><SlideIcon size={21} strokeWidth={1.8}/></span>
               </div>
-              {i===0?(
-                <div className={styles.pillarTelemetryMetrics}>
-                  <div className={styles.pillarTelemetryCount}>
-                    <strong aria-live="polite">{loading?<span className={styles.telemetrySkeleton} aria-hidden="true"/>:dataError?'—':count.toLocaleString('id-ID')}</strong>
-                    <span>Produk aktif</span>
-                    <small>{dataError?'Data belum dapat dibaca':loading?'Mengambil data katalog':'Bersumber dari API katalog'}</small>
-                  </div>
-                  <div className={styles.pillarTelemetryChart} aria-hidden="true">
-                    <span>CATALOG VISUAL</span>
-                    <div>{[28,46,35,58,42,68,50,76,57,84,64,72,48,90].map((height,index)=><i key={index} style={{height:`${height}%`}}/>)}</div>
-                    <small>VISUAL ELEMENT · NOT STOCK DATA</small>
-                  </div>
+              <div className={styles.pillarMiniTable} role="table" aria-label={`Ringkasan ${title}`}>
+                <div className={styles.pillarMiniTableHead} role="row">
+                  <span role="columnheader">RINGKASAN</span><span role="columnheader">KETERANGAN</span>
                 </div>
-              ):i===1?(
-                <div className={styles.pillarTelemetryFeatureGrid}>
-                  <div><span><Layers3 size={17}/></span><strong>R2</strong><small>Katalog produk R2</small></div>
-                  <div><span><PackageCheck size={17}/></span><strong>Resmi</strong><small>Katalog produk Resmi</small></div>
-                </div>
-              ):i===2?(
-                <div className={styles.pillarTelemetryFeatureGrid}>
-                  <div><span><Truck size={17}/></span><strong>Gudang Malang</strong><small>Titik operasional distribusi</small></div>
-                  <div><span><Activity size={17}/></span><strong>Nasional</strong><small>Jangkauan pengiriman antarkota</small></div>
-                </div>
-              ):(
-                <div className={styles.pillarTelemetrySteps}>
-                  <div><span>01</span><strong>Pesanan</strong></div><i aria-hidden="true"/>
-                  <div><span>02</span><strong>Verifikasi</strong></div><i aria-hidden="true"/>
-                  <div><span>03</span><strong>Konfirmasi</strong></div>
-                </div>
-              )}
+                {rows.map(([label,value],rowIndex)=><div className={styles.pillarMiniTableRow} role="row" key={label+rowIndex}>
+                  <span role="cell">{label}</span><strong role="cell">{value}</strong>
+                </div>)}
+              </div>
               <div className={`${styles.pillarTelemetryStatus} ${i===0?(dataError?styles.telemetryStatusError:loading?styles.telemetryStatusLoading:styles.telemetryStatusSuccess):styles.telemetryStatusNeutral}`} role="status">
                 <i aria-hidden="true"/>
-                <span>{i===0?(dataError?'Koneksi katalog perlu diperiksa':loading?'Katalog sedang dimuat':'Katalog berhasil dimuat'):i===1?'Katalog R2 & Resmi dalam satu sistem':i===2?'Distribusi dikelola dari gudang Malang':'Proses pemesanan terstruktur'}</span>
-              </div>
-              <div className={styles.pillarTelemetryTags} aria-label={`Informasi ${title}`}>
-                <span><BadgeCheck size={13}/> R2 NUSANTARA</span><span><ShieldCheck size={13}/> SISTEM TERSTRUKTUR</span>
+                <span>{i===0?(dataError?'Koneksi katalog perlu diperiksa':loading?'Katalog sedang dimuat':'Data katalog tersambung'):i===1?'Katalog R2 & Resmi dalam satu sistem':i===2?'Distribusi berpusat dari gudang Malang':'Alur operasional tersusun dalam tiga tahap'}</span>
               </div>
             </div>
           </article>;
