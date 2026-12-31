@@ -2537,3 +2537,9 @@
     backdrop-filter: none;
   }
 }
+
+
+/* Explicit online state used by the WHY R2 status indicator. */
+.home .telemetryOnline {
+  color: #168765;
+}
