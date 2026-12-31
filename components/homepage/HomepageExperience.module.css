@@ -2242,3 +2242,43 @@
   .home .pillarTelemetrySteps > div > span { width: 31px; height: 31px; }
   .home .pillarTelemetrySteps > i { width: 100%; }
 }
+
+
+/* Explicit state colors for the catalog status strip. */
+.home .telemetryStatusSuccess {
+  border-color: #bde5d7;
+  color: #28775e;
+  background: linear-gradient(90deg,#eaf8f2,#f4fbf8);
+}
+.home .telemetryStatusLoading {
+  border-color: #c8def4;
+  color: #326da7;
+  background: linear-gradient(90deg,#edf5ff,#f6faff);
+}
+.home .telemetryStatusLoading > i {
+  color: #3978bd;
+  background: currentColor;
+  box-shadow: 0 0 0 4px rgba(57,137,201,.10);
+  animation: pillarTelemetryPulse 1.2s ease-in-out infinite;
+}
+.home .telemetryStatusError {
+  border-color: #f0d8b7;
+  color: #986128;
+  background: linear-gradient(90deg,#fff6e9,#fffbf5);
+}
+.home .telemetryStatusError > i {
+  color: #c18132;
+  background: currentColor;
+  box-shadow: 0 0 0 4px rgba(193,129,50,.10);
+}
+.home .telemetryStatusNeutral {
+  border-color: #d5e2f1;
+  color: #45627f;
+  background: linear-gradient(90deg,#f0f6fd,#f8fbff);
+}
+@keyframes pillarTelemetryPulse {
+  50% { opacity: .45; box-shadow: 0 0 0 6px rgba(57,137,201,.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home .telemetryStatusLoading > i { animation: none; }
+}
