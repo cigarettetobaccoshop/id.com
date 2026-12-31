@@ -128,7 +128,7 @@ export default function HomepageExperience(){
                   <div><span>03</span><strong>Konfirmasi</strong></div>
                 </div>
               )}
-              <div className={styles.pillarTelemetryStatus} role="status">
+              <div className={`${styles.pillarTelemetryStatus} ${i===0?(dataError?styles.telemetryStatusError:loading?styles.telemetryStatusLoading:styles.telemetryStatusSuccess):styles.telemetryStatusNeutral}`} role="status">
                 <i aria-hidden="true"/>
                 <span>{i===0?(dataError?'Koneksi katalog perlu diperiksa':loading?'Katalog sedang dimuat':'Katalog berhasil dimuat'):i===1?'Katalog R2 & Resmi dalam satu sistem':i===2?'Distribusi dikelola dari gudang Malang':'Proses pemesanan terstruktur'}</span>
               </div>
