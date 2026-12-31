@@ -88,26 +88,26 @@ export default function HomepageExperience(){
         {benefits.map(([type,title,desc],i)=>{
           const slideIcon=[Database,Layers3,Truck,Workflow][i];
           const SlideIcon=slideIcon;
-          const rows=[
+          const metrics=[
             [
-              ['Produk aktif',loading?'Memuat…':dataError?'Tidak tersedia':count.toLocaleString('id-ID')],
-              ['Sumber data','API katalog'],
-              ['Status',dataError?'Perlu pemeriksaan':loading?'Sedang memuat':'Terhubung']
+              ['PRODUK AKTIF',loading?'Memuat…':dataError?'—':count.toLocaleString('id-ID')],
+              ['SUMBER DATA','API katalog'],
+              ['KONEKSI',dataError?'Perlu diperiksa':loading?'Memuat':'Terhubung']
             ],
             [
-              ['Katalog','R2'],
-              ['Katalog','Resmi'],
-              ['Pengelolaan','Satu sistem']
+              ['KATALOG 01','R2'],
+              ['KATALOG 02','Resmi'],
+              ['PENGELOLAAN','Satu sistem']
             ],
             [
-              ['Basis distribusi','Gudang Malang'],
-              ['Jangkauan','Nasional'],
-              ['Layanan','Pengiriman antarkota']
+              ['BASIS DISTRIBUSI','Gudang Malang'],
+              ['JANGKAUAN','Nasional'],
+              ['LAYANAN','Antarkota']
             ],
             [
-              ['Tahap 01','Pesanan'],
-              ['Tahap 02','Verifikasi'],
-              ['Tahap 03','Konfirmasi']
+              ['TAHAP 01','Pesanan'],
+              ['TAHAP 02','Verifikasi'],
+              ['TAHAP 03','Konfirmasi']
             ]
           ][i];
           return <article className="r2-hp-final-pillar" key={title} aria-label={`Pilar ${i+1} dari 4: ${title}`} aria-hidden={i!==activeBenefit}>
@@ -120,13 +120,17 @@ export default function HomepageExperience(){
                 <div><strong>{title}</strong><p>{desc}</p></div>
                 <span className={styles.pillarTelemetryIcon}><SlideIcon size={21} strokeWidth={1.8}/></span>
               </div>
-              <div className={styles.pillarMiniTable} role="table" aria-label={`Ringkasan ${title}`}>
-                <div className={styles.pillarMiniTableHead} role="row">
-                  <span role="columnheader">RINGKASAN</span><span role="columnheader">KETERANGAN</span>
+              <div className={styles.pillarLandscapeTable} role="table" aria-label={`Ringkasan ${title}`}>
+                <div className={styles.pillarLandscapeCaption}>
+                  <span>RINGKASAN SISTEM</span><small>03 DATA POINTS</small>
                 </div>
-                {rows.map(([label,value],rowIndex)=><div className={styles.pillarMiniTableRow} role="row" key={label+rowIndex}>
-                  <span role="cell">{label}</span><strong role="cell">{value}</strong>
-                </div>)}
+                <div className={styles.pillarLandscapeGrid} role="row">
+                  {metrics.map(([label,value],metricIndex)=><div className={styles.pillarLandscapeCell} role="cell" key={label}>
+                    <span>{label}</span>
+                    <strong>{value}</strong>
+                    <i aria-hidden="true">{String(metricIndex+1).padStart(2,'0')}</i>
+                  </div>)}
+                </div>
               </div>
               <div className={`${styles.pillarTelemetryStatus} ${i===0?(dataError?styles.telemetryStatusError:loading?styles.telemetryStatusLoading:styles.telemetryStatusSuccess):styles.telemetryStatusNeutral}`} role="status">
                 <i aria-hidden="true"/>
