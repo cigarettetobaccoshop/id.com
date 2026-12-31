@@ -691,6 +691,8 @@ body .r2-hp-final .r2-live-source{
   color:#9fb9d4!important;font-size:8px!important;font-weight:750!important;letter-spacing:.08em!important;
 }
 body .r2-hp-final .r2-live-source>i{width:6px!important;height:6px!important;border-radius:50%!important;background:#55dfad!important;box-shadow:0 0 10px rgba(85,223,173,.65)!important}
+body .r2-hp-final .r2-live-source.is-error>i{background:#ffd18a!important;box-shadow:0 0 9px rgba(255,209,138,.45)!important}
+body .r2-hp-final .r2-live-source.is-loading>i{background:#9dcfff!important;box-shadow:0 0 9px rgba(157,207,255,.35)!important}
 body .r2-hp-final .r2-live-error-label{font-size:clamp(38px,5vw,56px)!important;color:#ffd28b!important}
 body .r2-hp-final .r2-live-orbit{
   display:flex!important;flex:0 0 clamp(82px,10vw,112px)!important;width:clamp(82px,10vw,112px)!important;
@@ -709,7 +711,7 @@ body .r2-hp-final .r2-live-chart{
   position:relative!important;overflow:hidden!important;padding:11px 0 8px!important;
   border-top:1px solid rgba(159,201,245,.16)!important;border-bottom:1px solid rgba(159,201,245,.16)!important;
 }
-body .r2-hp-final .r2-live-section-label,.r2-hp-final .r2-live-chart-foot{
+body .r2-hp-final .r2-live-section-label,body .r2-hp-final .r2-live-chart-foot{
   display:flex!important;justify-content:space-between!important;align-items:center!important;gap:8px!important;
   color:#b9d4ef!important;font-size:8px!important;font-weight:800!important;letter-spacing:.10em!important;
 }
@@ -756,6 +758,8 @@ body .r2-hp-final .r2-live-status-row+ .r2-live-status-row{border-top:1px solid 
 body .r2-hp-final .r2-live-status-row>span{color:#9bb7d4!important;font-size:7px!important;font-weight:750!important;letter-spacing:.06em!important}
 body .r2-hp-final .r2-live-status-row>i{height:5px!important;border-radius:9px!important;background:linear-gradient(90deg,rgba(49,132,230,.86),rgba(76,224,205,.9))!important;box-shadow:0 0 9px rgba(69,188,231,.20)!important}
 body .r2-hp-final .r2-live-status-row>b{color:#d9edff!important;font-size:7px!important;font-weight:850!important;letter-spacing:.04em!important}
+body .r2-hp-final .r2-live-status-row.is-error>i{background:linear-gradient(90deg,#9b5a37,#e4a55c)!important}
+body .r2-hp-final .r2-live-status-row.is-loading>i{background:linear-gradient(90deg,#456c9c,#8abce8)!important}
 body .r2-hp-final .r2-hp-final-live>footer{display:none!important}
 body .r2-hp-final .r2-hp-final-live>footer::before{content:none!important}
 body .r2-hp-final .r2-hp-final-live-summary{
