@@ -1873,3 +1873,667 @@
     margin-right: auto;
   }
 }
+
+
+/* WHY R2 — premium catalog telemetry card, scoped to the existing first carousel slide. */
+.home :global(#keunggulan .r2-hp-final-pillar) .pillarTelemetry {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  gap: 15px;
+  padding: clamp(16px, 2.5vw, 28px);
+  border: 1px solid #dce8f6;
+  border-left: 5px solid #3279d5;
+  border-radius: 18px;
+  color: #142b46;
+  background:
+    linear-gradient(rgba(39, 100, 164, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(39, 100, 164, .035) 1px, transparent 1px),
+    linear-gradient(145deg, #fff, #f3f8ff);
+  background-size: 34px 34px, 34px 34px, auto;
+  box-shadow: 0 14px 32px rgba(17, 48, 85, .10), inset 0 1px 0 #fff;
+}
+.home .pillarTelemetryHead,
+.home .pillarTelemetryIntro,
+.home .pillarTelemetryMetrics {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+}
+.home .pillarTelemetryHead > span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  color: #334c69;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .12em;
+}
+.home .pillarTelemetryHead > span small {
+  padding: 5px 8px;
+  border: 1px solid #d5e0ef;
+  border-radius: 999px;
+  color: #55708e;
+  background: #f5f8fc;
+  font-size: 8px;
+  letter-spacing: .04em;
+}
+.home .pillarTelemetryHead > b {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  color: #168765;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .055em;
+}
+.home .pillarTelemetryHead > b i,
+.home .pillarTelemetryStatus > i {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px rgba(34, 170, 125, .10), 0 0 12px currentColor;
+}
+.home .pillarTelemetryHead > b.telemetryError { color: #b8752a; }
+.home .pillarTelemetryHead > b.telemetryLoading { color: #3978bd; }
+.home .pillarTelemetryIntro { align-items: flex-start; }
+.home .pillarTelemetryIntro > div { min-width: 0; }
+.home .pillarTelemetryIntro strong {
+  display: block;
+  color: #132c49;
+  font-size: clamp(20px, 2.7vw, 29px);
+  font-weight: 850;
+  line-height: 1.15;
+  letter-spacing: -.04em;
+}
+.home .pillarTelemetryIntro p {
+  max-width: 62ch;
+  margin: 7px 0 0;
+  color: #5b6f87;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.home .pillarTelemetryIcon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  border: 1px solid #b9d7f5;
+  border-radius: 50%;
+  color: #2879cf;
+  background: radial-gradient(circle at 35% 28%, #fff, #e4f1ff 72%);
+  box-shadow: 0 0 0 5px rgba(51, 128, 210, .07), inset 0 2px 7px rgba(255,255,255,.9);
+}
+.home .pillarTelemetryMetrics {
+  align-items: stretch;
+  padding: 14px;
+  border: 1px solid #e0eaf5;
+  border-radius: 14px;
+  background: rgba(255,255,255,.82);
+  box-shadow: 0 5px 16px rgba(30, 68, 108, .055);
+}
+.home .pillarTelemetryCount {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: 3px;
+}
+.home .pillarTelemetryCount > strong {
+  color: #153b65;
+  font-size: clamp(35px, 5vw, 52px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.06em;
+}
+.home .pillarTelemetryCount > span {
+  color: #263e58;
+  font-size: 13px;
+  font-weight: 850;
+}
+.home .pillarTelemetryCount > small {
+  margin-top: 4px;
+  color: #6a8098;
+  font-size: 9px;
+  line-height: 1.45;
+}
+.home .telemetrySkeleton {
+  display: inline-block;
+  width: 82px;
+  height: 35px;
+  border-radius: 7px;
+  background: linear-gradient(90deg,#e2eaf4,#f7faff,#e2eaf4);
+  background-size: 200% 100%;
+  animation: pillarTelemetryShimmer 1.35s ease-in-out infinite;
+}
+.home .pillarTelemetryChart {
+  display: flex;
+  flex: 1 1 45%;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  max-width: 300px;
+  gap: 7px;
+}
+.home .pillarTelemetryChart > span,
+.home .pillarTelemetryChart > small {
+  color: #7890aa;
+  font-size: 7px;
+  font-weight: 850;
+  letter-spacing: .09em;
+}
+.home .pillarTelemetryChart > div {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4px;
+  height: 58px;
+  padding: 7px 2px 0;
+  border-bottom: 1px solid #cbd9e9;
+  background: repeating-linear-gradient(0deg,transparent 0 18px,rgba(75,126,180,.08) 19px 20px);
+}
+.home .pillarTelemetryChart > div i {
+  display: block;
+  flex: 1 1 0;
+  max-width: 13px;
+  min-width: 3px;
+  height: 30%;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg,#5bc9d8,#347fd0);
+  box-shadow: 0 0 8px rgba(51,135,201,.14);
+  transform-origin: bottom;
+  animation: pillarTelemetryRise .85s ease both;
+}
+.home .pillarTelemetryChart > div i:nth-child(3n) { animation-delay: .06s; }
+.home .pillarTelemetryChart > div i:nth-child(3n + 1) { animation-delay: .12s; }
+.home .pillarTelemetryStatus {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #bde5d7;
+  border-radius: 10px;
+  color: #28775e;
+  background: linear-gradient(90deg,#eaf8f2,#f4fbf8);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+.home .pillarTelemetryStatus > i { width: 7px; height: 7px; flex-basis: 7px; }
+.home .pillarTelemetryTags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.home .pillarTelemetryTags > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid #d5e2f1;
+  border-radius: 999px;
+  color: #435c78;
+  background: #f8fbff;
+  font-size: 8px;
+  font-weight: 850;
+  letter-spacing: .035em;
+}
+.home .pillarTelemetryTags svg { color: #367fca; }
+@keyframes pillarTelemetryRise {
+  from { transform: scaleY(.15); opacity: .45; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+@keyframes pillarTelemetryShimmer {
+  to { background-position: -200% 0; }
+}
+@media (max-width: 767px) {
+  .home :global(#keunggulan .r2-hp-final-pillar) {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding: 10px;
+  }
+  .home :global(#keunggulan .r2-hp-final-pillar) .pillarTelemetry {
+    gap: 13px;
+    padding: 15px 13px;
+    border-left-width: 4px;
+  }
+  .home .pillarTelemetryHead { align-items: flex-start; }
+  .home .pillarTelemetryHead > span { font-size: 9px; }
+  .home .pillarTelemetryHead > b { font-size: 8px; }
+  .home .pillarTelemetryMetrics { padding: 12px; gap: 10px; }
+  .home .pillarTelemetryCount > strong { font-size: 39px; }
+  .home .pillarTelemetryChart { flex-basis: 43%; }
+  .home .pillarTelemetryChart > div { height: 48px; gap: 3px; }
+  .home .pillarTelemetryTags { gap: 6px; }
+  .home .pillarTelemetryTags > span { padding: 6px 8px; font-size: 7px; }
+}
+@media (max-width: 390px) {
+  .home :global(#keunggulan .r2-hp-final-pillar) .pillarTelemetry { padding: 13px 10px; }
+  .home .pillarTelemetryHead { flex-wrap: wrap; }
+  .home .pillarTelemetryIntro strong { font-size: 21px; }
+  .home .pillarTelemetryIntro p { font-size: 11px; }
+  .home .pillarTelemetryIcon { width: 43px; height: 43px; flex-basis: 43px; }
+  .home .pillarTelemetryMetrics { flex-direction: column; }
+  .home .pillarTelemetryChart { max-width: none; width: 100%; }
+  .home .pillarTelemetryChart > div { height: 43px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home .telemetrySkeleton,
+  .home .pillarTelemetryChart > div i { animation: none; }
+}
+
+
+/* Shared visual language for all four WHY R2 carousel pillars. */
+.home .pillarTelemetry[data-pillar="2"] .pillarTelemetryFeatureGrid,
+.home .pillarTelemetry[data-pillar="3"] .pillarTelemetryFeatureGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.home .pillarTelemetryFeatureGrid > div {
+  display: grid;
+  grid-template-columns: 34px minmax(0,1fr);
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 3px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #e0eaf5;
+  border-radius: 13px;
+  background: rgba(255,255,255,.84);
+  box-shadow: 0 5px 16px rgba(30,68,108,.045);
+}
+.home .pillarTelemetryFeatureGrid > div > span {
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: #2879cf;
+  background: #eaf3ff;
+}
+.home .pillarTelemetryFeatureGrid strong {
+  overflow-wrap: anywhere;
+  color: #183a5d;
+  font-size: 14px;
+  font-weight: 850;
+}
+.home .pillarTelemetryFeatureGrid small {
+  color: #71859c;
+  font-size: 9px;
+  line-height: 1.45;
+}
+.home .pillarTelemetrySteps {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 15px;
+  border: 1px solid #e0eaf5;
+  border-radius: 13px;
+  background: rgba(255,255,255,.84);
+  box-shadow: 0 5px 16px rgba(30,68,108,.045);
+}
+.home .pillarTelemetrySteps > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  text-align: center;
+}
+.home .pillarTelemetrySteps > div > span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #b9d7f5;
+  border-radius: 50%;
+  color: #2879cf;
+  background: #edf5ff;
+  font-size: 10px;
+  font-weight: 900;
+}
+.home .pillarTelemetrySteps > div > strong {
+  color: #263e58;
+  font-size: 10px;
+  font-weight: 850;
+}
+.home .pillarTelemetrySteps > i {
+  height: 1px;
+  background: linear-gradient(90deg,#83b8e9,#52c6c0);
+}
+.home .pillarTelemetry[data-pillar="2"] .pillarTelemetryStatus,
+.home .pillarTelemetry[data-pillar="3"] .pillarTelemetryStatus,
+.home .pillarTelemetry[data-pillar="4"] .pillarTelemetryStatus {
+  border-color: #d5e2f1;
+  color: #45627f;
+  background: linear-gradient(90deg,#f0f6fd,#f8fbff);
+}
+.home .pillarTelemetry[data-pillar="2"] .pillarTelemetryStatus > i,
+.home .pillarTelemetry[data-pillar="3"] .pillarTelemetryStatus > i,
+.home .pillarTelemetry[data-pillar="4"] .pillarTelemetryStatus > i {
+  color: #3989c9;
+  background: currentColor;
+  box-shadow: 0 0 0 4px rgba(57,137,201,.10);
+}
+.home .pillarTelemetry[data-pillar="2"] .pillarTelemetryHead > b,
+.home .pillarTelemetry[data-pillar="3"] .pillarTelemetryHead > b,
+.home .pillarTelemetry[data-pillar="4"] .pillarTelemetryHead > b {
+  color: #3978bd;
+}
+@media (max-width: 390px) {
+  .home .pillarTelemetryFeatureGrid { grid-template-columns: 1fr; }
+  .home .pillarTelemetrySteps { gap: 4px; padding: 11px 7px; }
+  .home .pillarTelemetrySteps > div > strong { font-size: 8px; }
+  .home .pillarTelemetrySteps > div > span { width: 31px; height: 31px; }
+  .home .pillarTelemetrySteps > i { width: 100%; }
+}
+
+
+/* Explicit state colors for the catalog status strip. */
+.home .telemetryStatusSuccess {
+  border-color: #bde5d7;
+  color: #28775e;
+  background: linear-gradient(90deg,#eaf8f2,#f4fbf8);
+}
+.home .telemetryStatusLoading {
+  border-color: #c8def4;
+  color: #326da7;
+  background: linear-gradient(90deg,#edf5ff,#f6faff);
+}
+.home .telemetryStatusLoading > i {
+  color: #3978bd;
+  background: currentColor;
+  box-shadow: 0 0 0 4px rgba(57,137,201,.10);
+  animation: pillarTelemetryPulse 1.2s ease-in-out infinite;
+}
+.home .telemetryStatusError {
+  border-color: #f0d8b7;
+  color: #986128;
+  background: linear-gradient(90deg,#fff6e9,#fffbf5);
+}
+.home .telemetryStatusError > i {
+  color: #c18132;
+  background: currentColor;
+  box-shadow: 0 0 0 4px rgba(193,129,50,.10);
+}
+.home .telemetryStatusNeutral {
+  border-color: #d5e2f1;
+  color: #45627f;
+  background: linear-gradient(90deg,#f0f6fd,#f8fbff);
+}
+@keyframes pillarTelemetryPulse {
+  50% { opacity: .45; box-shadow: 0 0 0 6px rgba(57,137,201,.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home .telemetryStatusLoading > i { animation: none; }
+}
+
+
+/* Compact mini-table presentation shared by all four WHY R2 slides. */
+.home .pillarTelemetry {
+  gap: 11px;
+  padding: clamp(13px, 2vw, 19px);
+  border-left-width: 3px;
+  border-radius: 15px;
+  background-size: 28px 28px, 28px 28px, auto;
+  box-shadow: 0 9px 23px rgba(17,48,85,.075), inset 0 1px 0 #fff;
+}
+.home .pillarTelemetryHead { gap: 8px; }
+.home .pillarTelemetryHead > span { font-size: 9px; gap: 7px; }
+.home .pillarTelemetryHead > span small { padding: 4px 7px; font-size: 7px; }
+.home .pillarTelemetryHead > b { font-size: 8px; }
+.home .pillarTelemetryIntro { align-items: center; gap: 10px; }
+.home .pillarTelemetryIntro strong { font-size: clamp(17px,2.1vw,22px); }
+.home .pillarTelemetryIntro p { margin-top: 4px; font-size: 10px; line-height: 1.45; }
+.home .pillarTelemetryIcon {
+  width: 39px; height: 39px; flex-basis: 39px;
+  border-radius: 12px; box-shadow: 0 0 0 3px rgba(51,128,210,.055);
+}
+.home .pillarMiniTable {
+  overflow: hidden;
+  width: 100%;
+  border: 1px solid #dce7f3;
+  border-radius: 10px;
+  background: rgba(255,255,255,.88);
+}
+.home .pillarMiniTableHead,
+.home .pillarMiniTableRow {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px 11px;
+}
+.home .pillarMiniTableHead {
+  color: #6b8199;
+  background: #f0f5fb;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: .09em;
+}
+.home .pillarMiniTableRow {
+  min-height: 34px;
+  border-top: 1px solid #edf2f8;
+  color: #60758d;
+  font-size: 10px;
+}
+.home .pillarMiniTableRow > span { min-width: 0; }
+.home .pillarMiniTableRow > strong {
+  min-width: 0;
+  color: #1c426a;
+  font-size: 10px;
+  font-weight: 800;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.home .pillarTelemetryStatus {
+  min-height: 29px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 9px;
+  line-height: 1.35;
+}
+@media (max-width: 390px) {
+  .home .pillarTelemetry { gap: 9px; padding: 12px 10px; }
+  .home .pillarTelemetryHead { align-items: flex-start; }
+  .home .pillarTelemetryHead > span { max-width: 60%; }
+  .home .pillarMiniTableHead,
+  .home .pillarMiniTableRow { padding: 7px 8px; }
+  .home .pillarMiniTableRow { min-height: 31px; font-size: 9px; }
+  .home .pillarMiniTableRow > strong { font-size: 9px; }
+}
+
+
+/* Landscape mini-table: three readable data points in one horizontal band. */
+.home .pillarLandscapeTable {
+  overflow: hidden;
+  width: 100%;
+  border: 1px solid #dce7f3;
+  border-radius: 12px;
+  background: linear-gradient(145deg,rgba(255,255,255,.98),rgba(244,249,255,.94));
+  box-shadow: 0 6px 18px rgba(27,65,104,.055), inset 0 1px 0 #fff;
+}
+.home .pillarLandscapeCaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border-bottom: 1px solid #e6eef7;
+  color: #657d97;
+  background: linear-gradient(90deg,#edf4fc,#f7faff);
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .09em;
+}
+.home .pillarLandscapeCaption small {
+  color: #8a9db2;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: .06em;
+}
+.home .pillarLandscapeGrid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+.home .pillarLandscapeCell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 78px;
+  padding: 12px 13px;
+  border-right: 1px solid #e8eff7;
+  transition: background .22s ease, transform .22s ease, box-shadow .22s ease;
+  animation: pillarLandscapeReveal .42s both;
+}
+.home .pillarLandscapeCell:nth-child(2) { animation-delay: .06s; }
+.home .pillarLandscapeCell:nth-child(3) { animation-delay: .12s; border-right: 0; }
+.home .pillarLandscapeCell > span {
+  color: #71869d;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: .075em;
+  line-height: 1.35;
+}
+.home .pillarLandscapeCell > strong {
+  color: #183e65;
+  font-size: clamp(12px,1.45vw,16px);
+  font-weight: 850;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.home .pillarLandscapeCell > i {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  color: #a5b8cc;
+  font-size: 7px;
+  font-style: normal;
+  font-weight: 850;
+}
+.home .pillarLandscapeCell:hover,
+.home .pillarLandscapeCell:focus-within {
+  z-index: 1;
+  transform: translateY(-2px);
+  background: #f0f7ff;
+  box-shadow: inset 0 -2px 0 #55b8c4;
+}
+.home .pillarLandscapeCell:active { transform: translateY(0); }
+@keyframes pillarLandscapeReveal {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 480px) {
+  .home .pillarLandscapeCell { min-height: 72px; padding: 10px 8px; gap: 6px; }
+  .home .pillarLandscapeCell > span { font-size: 6px; letter-spacing: .045em; }
+  .home .pillarLandscapeCell > strong { font-size: 11px; }
+  .home .pillarLandscapeCell > i { top: 6px; right: 6px; font-size: 6px; }
+}
+@media (max-width: 340px) {
+  .home .pillarLandscapeGrid { grid-template-columns: 1fr; }
+  .home .pillarLandscapeCell {
+    min-height: 45px;
+    display: grid;
+    grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
+    align-items: center;
+    padding: 8px 11px;
+    border-right: 0;
+    border-bottom: 1px solid #e8eff7;
+  }
+  .home .pillarLandscapeCell:last-child { border-bottom: 0; }
+  .home .pillarLandscapeCell > strong { text-align: right; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home .pillarLandscapeCell { animation: none; transition: none; }
+}
+
+
+/* Contrast and typography refinement for the landscape mini-table. */
+.home .pillarLandscapeTable {
+  border: 1px solid rgba(111,190,226,.38);
+  background: linear-gradient(135deg,rgba(13,39,65,.94),rgba(19,54,83,.88));
+  box-shadow: 0 9px 22px rgba(8,29,51,.16), inset 0 1px 0 rgba(255,255,255,.10);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.home .pillarLandscapeCaption {
+  border-bottom: 1px solid rgba(164,207,235,.17);
+  color: #c6d9eb;
+  background: linear-gradient(90deg,rgba(43,83,119,.66),rgba(24,57,88,.58));
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .105em;
+}
+.home .pillarLandscapeCaption small {
+  color: #91c5df;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .07em;
+}
+.home .pillarLandscapeCell {
+  border-right-color: rgba(175,211,235,.16);
+  background: rgba(255,255,255,.018);
+}
+.home .pillarLandscapeCell > span {
+  color: #b8cee0;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .065em;
+  line-height: 1.4;
+}
+.home .pillarLandscapeCell > strong {
+  color: #f4f9ff;
+  font-family: inherit;
+  font-size: clamp(13px,1.5vw,17px);
+  font-weight: 750;
+  letter-spacing: -.018em;
+  line-height: 1.25;
+  text-shadow: 0 1px 8px rgba(4,18,32,.22);
+}
+.home .pillarLandscapeCell > i {
+  color: #76c7dc;
+  font-size: 8px;
+  font-weight: 750;
+}
+.home .pillarLandscapeCell:hover,
+.home .pillarLandscapeCell:focus-within {
+  background: linear-gradient(145deg,rgba(49,117,153,.36),rgba(30,82,119,.30));
+  box-shadow: inset 0 -2px 0 #70d7df, inset 0 0 18px rgba(86,190,218,.08);
+}
+.home .pillarLandscapeCell:focus-within {
+  outline: 2px solid rgba(112,215,223,.75);
+  outline-offset: -3px;
+}
+@media (max-width: 480px) {
+  .home .pillarLandscapeCaption { font-size: 8px; }
+  .home .pillarLandscapeCaption small { font-size: 7px; }
+  .home .pillarLandscapeCell > span { font-size: 7px; }
+  .home .pillarLandscapeCell > strong { font-size: 12px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .home .pillarLandscapeTable {
+    background: #102d49;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

@@ -85,10 +85,60 @@ export default function HomepageExperience(){
     <div className="r2-hp-final-carousel-top"><span>PILAR {String(activeBenefit+1).padStart(2,'0')} <i/> 04</span><span>{['LIVE CATALOG','INVENTORY','DISTRIBUSI','OPERASIONAL'][activeBenefit]}</span></div>
     <div className="r2-hp-final-carousel-window" aria-live="polite" aria-atomic="true">
       <div className="r2-hp-final-carousel-track" style={{transform:`translateX(-${activeBenefit*100}%)`}}>
-        {benefits.map(([type,title,desc],i)=><article className="r2-hp-final-pillar" key={title} aria-label={`Pilar ${i+1} dari 4: ${title}`} aria-hidden={i!==activeBenefit}>
-          <span className="r2-hp-final-pillar-icon"><BenefitIcon type={type}/></span>
-          <div className="r2-hp-final-pillar-copy"><span className="r2-hp-final-pillar-index">0{i+1} / R2 SYSTEM</span><strong>{title}</strong><p>{desc}</p><small>{i===0?(loading?<span className="r2-home-status-skeleton" role="status" aria-label="Memuat data katalog"/>:dataError?'PERIKSA KONEKSI':'KATALOG BERHASIL DIMUAT'):i===1?'MENGACU INVENTORY SISTEM':i===2?'GUDANG MALANG · NASIONAL':'ORDER → VERIFIKASI → KONFIRMASI'}</small></div>
-        </article>)}
+        {benefits.map(([type,title,desc],i)=>{
+          const slideIcon=[Database,Layers3,Truck,Workflow][i];
+          const SlideIcon=slideIcon;
+          const metrics=[
+            [
+              ['PRODUK AKTIF',loading?'Memuat…':dataError?'—':count.toLocaleString('id-ID')],
+              ['SUMBER DATA','API katalog'],
+              ['KONEKSI',dataError?'Perlu diperiksa':loading?'Memuat':'Terhubung']
+            ],
+            [
+              ['KATALOG 01','R2'],
+              ['KATALOG 02','Resmi'],
+              ['PENGELOLAAN','Satu sistem']
+            ],
+            [
+              ['BASIS DISTRIBUSI','Gudang Malang'],
+              ['JANGKAUAN','Nasional'],
+              ['LAYANAN','Antarkota']
+            ],
+            [
+              ['TAHAP 01','Pesanan'],
+              ['TAHAP 02','Verifikasi'],
+              ['TAHAP 03','Konfirmasi']
+            ]
+          ][i];
+          return <article className="r2-hp-final-pillar" key={title} aria-label={`Pilar ${i+1} dari 4: ${title}`} aria-hidden={i!==activeBenefit}>
+            <div className={styles.pillarTelemetry} data-pillar={i+1}>
+              <div className={styles.pillarTelemetryHead}>
+                <span>0{i+1} / R2 SYSTEM <small>{['CATALOG MONITOR','INVENTORY SYSTEM','DISTRIBUTION NETWORK','OPERATION FLOW'][i]}</small></span>
+                <b className={i===0?(dataError?styles.telemetryError:loading?styles.telemetryLoading:styles.telemetryOnline):styles.telemetryOnline}><i aria-hidden="true"/>{i===0?(dataError?'PERIKSA KONEKSI':loading?'MEMUAT DATA':'LIVE · TERHUBUNG'):'R2 · NUSANTARA'}</b>
+              </div>
+              <div className={styles.pillarTelemetryIntro}>
+                <div><strong>{title}</strong><p>{desc}</p></div>
+                <span className={styles.pillarTelemetryIcon}><SlideIcon size={21} strokeWidth={1.8}/></span>
+              </div>
+              <div className={styles.pillarLandscapeTable} role="table" aria-label={`Ringkasan ${title}`}>
+                <div className={styles.pillarLandscapeCaption}>
+                  <span>RINGKASAN SISTEM</span><small>03 DATA POINTS</small>
+                </div>
+                <div className={styles.pillarLandscapeGrid} role="row">
+                  {metrics.map(([label,value],metricIndex)=><div className={styles.pillarLandscapeCell} role="cell" key={label}>
+                    <span>{label}</span>
+                    <strong>{value}</strong>
+                    <i aria-hidden="true">{String(metricIndex+1).padStart(2,'0')}</i>
+                  </div>)}
+                </div>
+              </div>
+              <div className={`${styles.pillarTelemetryStatus} ${i===0?(dataError?styles.telemetryStatusError:loading?styles.telemetryStatusLoading:styles.telemetryStatusSuccess):styles.telemetryStatusNeutral}`} role="status">
+                <i aria-hidden="true"/>
+                <span>{i===0?(dataError?'Koneksi katalog perlu diperiksa':loading?'Katalog sedang dimuat':'Data katalog tersambung'):i===1?'Katalog R2 & Resmi dalam satu sistem':i===2?'Distribusi berpusat dari gudang Malang':'Alur operasional tersusun dalam tiga tahap'}</span>
+              </div>
+            </div>
+          </article>;
+        })}
       </div>
     </div>
     <div className="r2-hp-final-carousel-controls">
