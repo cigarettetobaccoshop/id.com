@@ -2133,3 +2133,112 @@
   .home .telemetrySkeleton,
   .home .pillarTelemetryChart > div i { animation: none; }
 }
+
+
+/* Shared visual language for all four WHY R2 carousel pillars. */
+.home .pillarTelemetry[data-pillar="2"] .pillarTelemetryFeatureGrid,
+.home .pillarTelemetry[data-pillar="3"] .pillarTelemetryFeatureGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.home .pillarTelemetryFeatureGrid > div {
+  display: grid;
+  grid-template-columns: 34px minmax(0,1fr);
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 3px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #e0eaf5;
+  border-radius: 13px;
+  background: rgba(255,255,255,.84);
+  box-shadow: 0 5px 16px rgba(30,68,108,.045);
+}
+.home .pillarTelemetryFeatureGrid > div > span {
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: #2879cf;
+  background: #eaf3ff;
+}
+.home .pillarTelemetryFeatureGrid strong {
+  overflow-wrap: anywhere;
+  color: #183a5d;
+  font-size: 14px;
+  font-weight: 850;
+}
+.home .pillarTelemetryFeatureGrid small {
+  color: #71859c;
+  font-size: 9px;
+  line-height: 1.45;
+}
+.home .pillarTelemetrySteps {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 15px;
+  border: 1px solid #e0eaf5;
+  border-radius: 13px;
+  background: rgba(255,255,255,.84);
+  box-shadow: 0 5px 16px rgba(30,68,108,.045);
+}
+.home .pillarTelemetrySteps > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  text-align: center;
+}
+.home .pillarTelemetrySteps > div > span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #b9d7f5;
+  border-radius: 50%;
+  color: #2879cf;
+  background: #edf5ff;
+  font-size: 10px;
+  font-weight: 900;
+}
+.home .pillarTelemetrySteps > div > strong {
+  color: #263e58;
+  font-size: 10px;
+  font-weight: 850;
+}
+.home .pillarTelemetrySteps > i {
+  height: 1px;
+  background: linear-gradient(90deg,#83b8e9,#52c6c0);
+}
+.home .pillarTelemetry[data-pillar="2"] .pillarTelemetryStatus,
+.home .pillarTelemetry[data-pillar="3"] .pillarTelemetryStatus,
+.home .pillarTelemetry[data-pillar="4"] .pillarTelemetryStatus {
+  border-color: #d5e2f1;
+  color: #45627f;
+  background: linear-gradient(90deg,#f0f6fd,#f8fbff);
+}
+.home .pillarTelemetry[data-pillar="2"] .pillarTelemetryStatus > i,
+.home .pillarTelemetry[data-pillar="3"] .pillarTelemetryStatus > i,
+.home .pillarTelemetry[data-pillar="4"] .pillarTelemetryStatus > i {
+  color: #3989c9;
+  background: currentColor;
+  box-shadow: 0 0 0 4px rgba(57,137,201,.10);
+}
+.home .pillarTelemetry[data-pillar="2"] .pillarTelemetryHead > b,
+.home .pillarTelemetry[data-pillar="3"] .pillarTelemetryHead > b,
+.home .pillarTelemetry[data-pillar="4"] .pillarTelemetryHead > b {
+  color: #3978bd;
+}
+@media (max-width: 390px) {
+  .home .pillarTelemetryFeatureGrid { grid-template-columns: 1fr; }
+  .home .pillarTelemetrySteps { gap: 4px; padding: 11px 7px; }
+  .home .pillarTelemetrySteps > div > strong { font-size: 8px; }
+  .home .pillarTelemetrySteps > div > span { width: 31px; height: 31px; }
+  .home .pillarTelemetrySteps > i { width: 100%; }
+}
