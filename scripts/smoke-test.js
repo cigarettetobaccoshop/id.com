@@ -81,6 +81,9 @@ if (!adminLogin.includes('signInWithPassword')) throw new Error('Admin password 
 if (!adminLogin.includes('/api/admin/session')) throw new Error('Admin server verification missing')
 if (!adminDashboard.includes('/api/admin/orders')) throw new Error('Admin dashboard order API integration missing')
 if (!adminDashboard.includes('/api/admin/session')) throw new Error('Admin dashboard session verification missing')
+if (!adminDashboard.includes('const loadRequestRef = useRef(0)') || !adminDashboard.includes('requestId !== loadRequestRef.current')) {
+  throw new Error('Admin dashboard must ignore stale overlapping refresh responses')
+}
 if (!adminSession.includes('requireAdmin')) throw new Error('Admin session authorization guard missing')
 if (!adminAuthorization.includes('ADMIN_UUID')) throw new Error('Central admin UUID verification missing')
 if (!adminOrders.includes('admin_dashboard_snapshot')) throw new Error('Admin monitoring RPC integration missing')
