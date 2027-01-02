@@ -1,5 +1,5 @@
 import Head from 'next/head'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/router'
 import { getAdminSupabase } from '../../lib/supabaseAdminBrowser'
 
@@ -33,9 +33,11 @@ export default function AdminDashboard() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState('')
   const [lastSync, setLastSync] = useState(null)
+  const loadRequestRef = useRef(0)
 
   async function load(currentSession = session) {
     if (!currentSession?.access_token) return
+    const requestId = ++loadRequestRef.current
     setLoading(true); setError('')
     try {
       const qs = filter !== 'all' ? `?status=${encodeURIComponent(filter)}` : ''
@@ -45,12 +47,19 @@ export default function AdminDashboard() {
       ])
       const body = await ordersResponse.json().catch(() => ({}))
       const health = await healthResponse.json().catch(() => ({}))
+      if (requestId !== loadRequestRef.current) return
       if (!ordersResponse.ok) throw new Error(body.error || 'Gagal memuat dashboard')
       setOrders(body.orders || []); setStats(body.stats || null); setDatabase(body.database || null); setImageIntegrity(body.image_integrity || null)
       setSystem({ status:health.ok ? 'online' : 'degraded', database:health.database || 'unavailable', catalog:body.database?.active_products ?? health.catalog?.active_products ?? 0, checkedAt:health.checked_at })
       setLastSync(new Date())
-    } catch (err) { setError(err.message || 'Gagal memuat data'); setSystem((current) => ({ ...current, status:'degraded' })) }
-    finally { setLoading(false) }
+    } catch (err) {
+      if (requestId === loadRequestRef.current) {
+        setError(err.message || 'Gagal memuat data')
+        setSystem((current) => ({ ...current, status:'degraded' }))
+      }
+    } finally {
+      if (requestId === loadRequestRef.current) setLoading(false)
+    }
   }
 
   useEffect(() => {
