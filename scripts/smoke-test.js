@@ -89,8 +89,14 @@ if (!adminAuthorization.includes('ADMIN_UUID')) throw new Error('Central admin U
 if (!adminOrders.includes('admin_dashboard_snapshot')) throw new Error('Admin monitoring RPC integration missing')
 if (!adminOrders.includes('admin_update_order_status')) throw new Error('Admin status RPC integration missing')
 if (!adminOrders.includes('requireAdmin')) throw new Error('Admin order authorization guard missing')
-if (!adminProductsApi.includes('process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY')) {
-  throw new Error('Admin products API must use a server-only Supabase secret with legacy fallback')
+if (!adminProductsApi.includes('process.env.SUPABASE_SECRET_KEY') || !adminProductsApi.includes('process.env.SUPABASE_SERVICE_ROLE_KEY')) {
+  throw new Error('Admin products API must support both configured server-only Supabase keys')
+}
+if (!adminProductsApi.includes('async function withServiceClient') || !adminProductsApi.includes('trying the configured fallback key')) {
+  throw new Error('Admin products API must retry the secondary server key only after an invalid API key response')
+}
+if (!adminProductsApi.includes('index === clients.length - 1')) {
+  throw new Error('Admin products API must stop retrying after the configured server keys are exhausted')
 }
 if (!adminProductsApi.includes('invalid api key')) throw new Error('Admin products API key rejection is not handled safely')
 if (!adminBrowser.includes('createBrowserSupabaseClient')) throw new Error('Cookie-based admin browser client missing')

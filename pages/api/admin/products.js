@@ -10,15 +10,34 @@ function clean(value, max = 240) {
   return String(value ?? '').trim().slice(0, max)
 }
 
-function getServiceClient() {
-  const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY
-  if (!key) return null
-  if (key.startsWith('sb_publishable_')) {
+function getServiceClients() {
+  const keys = [...new Set([
+    process.env.SUPABASE_SECRET_KEY,
+    process.env.SUPABASE_SERVICE_ROLE_KEY,
+  ].filter(Boolean))]
+  if (!keys.length) return []
+  if (keys.some((key) => key.startsWith('sb_publishable_'))) {
     throw new Error('Admin catalog requires a server-only Supabase secret key.')
   }
-  return createClient(SUPABASE_URL, key, {
+  return keys.map((key) => createClient(SUPABASE_URL, key, {
     auth: { persistSession: false, autoRefreshToken: false },
-  })
+  }))
+}
+
+async function withServiceClient(clients, operation) {
+  let lastError
+  for (let index = 0; index < clients.length; index += 1) {
+    try {
+      return await operation(clients[index])
+    } catch (error) {
+      lastError = error
+      if (!/invalid api key/i.test(String(error?.message || '')) || index === clients.length - 1) {
+        throw error
+      }
+      console.warn('admin products API rejected the preferred Supabase server key; trying the configured fallback key')
+    }
+  }
+  throw lastError || new Error('Supabase admin client is unavailable.')
 }
 
 function jakartaDayStart() {
@@ -70,39 +89,43 @@ export default async function handler(req, res) {
   try {
     const user = await requireAdmin(req)
     if (!user) return res.status(403).json({ error: 'Akses admin ditolak.' })
-    const db = getServiceClient()
-    if (!db) return res.status(503).json({ error: 'Katalog admin belum aktif: konfigurasi server SUPABASE_SECRET_KEY atau SUPABASE_SERVICE_ROLE_KEY belum tersedia.' })
+    const clients = getServiceClients()
+    if (!clients.length) return res.status(503).json({ error: 'Katalog admin belum aktif: konfigurasi server SUPABASE_SECRET_KEY atau SUPABASE_SERVICE_ROLE_KEY belum tersedia.' })
 
     if (req.method === 'GET') {
-      const [productsResult, todayResult] = await Promise.all([
-        db.from('products').select('id,name,price,category,segment,segment_name,description,is_active,updated_at').order('name', { ascending: true }).limit(250),
-        db.from('orders').select('id,total,status,created_at').gte('created_at', jakartaDayStart()).lt('created_at', jakartaNextDayStart()).limit(1000),
-      ])
-      if (productsResult.error) throw productsResult.error
-      if (todayResult.error) throw todayResult.error
-      const products = productsResult.data || []
-      const todaysOrders = todayResult.data || []
-      const revenue = todaysOrders.filter((order) => order.status !== 'cancelled').reduce((sum, order) => sum + (Number(order.total) || 0), 0)
-      return res.status(200).json({
-        ok: true,
-        products,
-        metrics: {
-          active_skus: products.filter((product) => product.is_active).length,
-          total_skus: products.length,
-          today_orders: todaysOrders.length,
-          today_revenue: revenue,
-          timezone: 'Asia/Jakarta',
-          generated_at: new Date().toISOString(),
-        },
+      return await withServiceClient(clients, async (db) => {
+        const [productsResult, todayResult] = await Promise.all([
+          db.from('products').select('id,name,price,category,segment,segment_name,description,is_active,updated_at').order('name', { ascending: true }).limit(250),
+          db.from('orders').select('id,total,status,created_at').gte('created_at', jakartaDayStart()).lt('created_at', jakartaNextDayStart()).limit(1000),
+        ])
+        if (productsResult.error) throw productsResult.error
+        if (todayResult.error) throw todayResult.error
+        const products = productsResult.data || []
+        const todaysOrders = todayResult.data || []
+        const revenue = todaysOrders.filter((order) => order.status !== 'cancelled').reduce((sum, order) => sum + (Number(order.total) || 0), 0)
+        return res.status(200).json({
+          ok: true,
+          products,
+          metrics: {
+            active_skus: products.filter((product) => product.is_active).length,
+            total_skus: products.length,
+            today_orders: todaysOrders.length,
+            today_revenue: revenue,
+            timezone: 'Asia/Jakarta',
+            generated_at: new Date().toISOString(),
+          },
+        })
       })
     }
 
     if (req.method === 'POST') {
       const product = normalizeProduct(req.body || {}, true)
       product.id = randomUUID()
-      const { data, error } = await db.from('products').insert(product).select('id,name,price,category,segment,segment_name,description,is_active,updated_at').single()
-      if (error) throw error
-      return res.status(201).json({ ok: true, product: data })
+      return await withServiceClient(clients, async (db) => {
+        const { data, error } = await db.from('products').insert(product).select('id,name,price,category,segment,segment_name,description,is_active,updated_at').single()
+        if (error) throw error
+        return res.status(201).json({ ok: true, product: data })
+      })
     }
 
     const id = clean(req.body?.id, 120)
@@ -110,10 +133,12 @@ export default async function handler(req, res) {
     const patch = normalizeProduct(req.body || {})
     if (!Object.keys(patch).length) return res.status(400).json({ error: 'Tidak ada perubahan produk.' })
     patch.updated_at = new Date().toISOString()
-    const { data, error } = await db.from('products').update(patch).eq('id', id).select('id,name,price,category,segment,segment_name,description,is_active,updated_at').maybeSingle()
-    if (error) throw error
-    if (!data) return res.status(404).json({ error: 'Produk tidak ditemukan.' })
-    return res.status(200).json({ ok: true, product: data })
+    return await withServiceClient(clients, async (db) => {
+      const { data, error } = await db.from('products').update(patch).eq('id', id).select('id,name,price,category,segment,segment_name,description,is_active,updated_at').maybeSingle()
+      if (error) throw error
+      if (!data) return res.status(404).json({ error: 'Produk tidak ditemukan.' })
+      return res.status(200).json({ ok: true, product: data })
+    })
   } catch (error) {
     const message = String(error?.message || '')
     if (message.includes('wajib') || message.includes('harus') || message.includes('valid') || message.includes('Tidak ada perubahan')) {
@@ -125,7 +150,7 @@ export default async function handler(req, res) {
       })
     }
     if (/invalid api key/i.test(message)) {
-      console.error('admin products API rejected Supabase server key')
+      console.error('admin products API rejected all configured Supabase server keys')
       return res.status(503).json({
         error: 'Kunci Supabase admin ditolak. Periksa SUPABASE_SECRET_KEY atau SUPABASE_SERVICE_ROLE_KEY untuk project produksi.',
       })
